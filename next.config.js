@@ -11,6 +11,8 @@ const CLOUDINARY_CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dj1v6
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Build gọn cho Docker: chỉ đóng gói file thực sự dùng (chạy bằng `node server.js`)
+  output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
