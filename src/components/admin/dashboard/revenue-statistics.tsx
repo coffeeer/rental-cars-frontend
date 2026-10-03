@@ -15,6 +15,14 @@ import {
 import { GET_REVENUE_ANALYTICS } from '@/lib/api-constants';
 import { queryKeys, useApiQuery } from '@/lib/query';
 
+// 380000 -> 380K, 2500000 -> 2,5 tr: trục gọn, không tràn khung
+const compactMoney = (value: number) =>
+  value >= 1_000_000
+    ? `${(value / 1_000_000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr`
+    : value >= 1_000
+      ? `${Math.round(value / 1_000)}K`
+      : String(value);
+
 interface IRevenue {
   month: string;
   totalRevenue: number;
@@ -52,11 +60,11 @@ const RevenueStatistics = ({
           left: 20,
         }}
       >
-        <CartesianGrid stroke='#f5f5f5' />
+        <CartesianGrid stroke='hsl(var(--border))' />
         <XAxis dataKey='month' scale='band' />
-        <YAxis unit='đ' />
-        <YAxis yAxisId='right' orientation='right' dataKey='totalOrder' />
-        <Tooltip />
+        <YAxis width={56} tickFormatter={compactMoney} />
+        <YAxis yAxisId='right' orientation='right' dataKey='totalOrder' allowDecimals={false} />
+        <Tooltip formatter={(value: number, name: string) => [name === 'doanh thu' ? `${Number(value).toLocaleString('vi-VN')} đ` : value, name]} />
         <Legend />
         <Area
           type='monotone'

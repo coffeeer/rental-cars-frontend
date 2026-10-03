@@ -1,4 +1,4 @@
-import { AlertCircle, Armchair, Fuel, Info, Settings2 } from 'lucide-react';
+import { AlertCircle, Armchair, Fuel, Info, MapPin, Settings2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -190,8 +190,7 @@ export default async function CarPage({ params }: PageProps) {
             <h1 className="text-3xl font-bold tracking-tight md:text-2xl">
               {car.name}
             </h1>
-            {/* Dấu ngăn cách nằm trong từng mục để khi xuống dòng không còn dấu chấm lơ lửng */}
-            <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground [&>li+li]:before:mr-3 [&>li+li]:before:content-['·']">
+            <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
               <li className="flex items-center gap-1">
                 <Image src="/icons/star-rating-icon.svg" alt="" width={16} height={17} />
                 <span>{car.rating || 'Chưa có đánh giá'}</span>
@@ -200,8 +199,11 @@ export default async function CarPage({ params }: PageProps) {
                 <Image src="/icons/suitcase-icon.svg" alt="" width={16} height={17} />
                 <span>{car.trips} chuyến</span>
               </li>
-              <li>{car.address}</li>
             </ul>
+            <p className="flex items-center gap-1 text-muted-foreground">
+              <MapPin size={15} className="shrink-0" aria-hidden />
+              {car.address}
+            </p>
           </header>
 
           <div className="my-6 h-px w-full bg-border" />
