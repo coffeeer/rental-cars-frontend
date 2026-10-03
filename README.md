@@ -32,3 +32,14 @@ origin and are rewritten to `API_URL`, so the httpOnly auth cookies set by the b
   shareable and paginated with real links.
 - `src/proxy.ts` reads the role from the JWT cookie, protects private routes and refreshes an expired
   access token before the page renders.
+
+## Tài liệu
+
+- Kiến trúc, cách lấy dữ liệu, xác thực, SEO, checklist thêm trang: [`docs/architecture.md`](docs/architecture.md)
+- Nghiệp vụ, API, cơ sở dữ liệu, hướng dẫn phát triển (nằm ở repo backend): `rental-cars-backend/docs/`
+- Triển khai bằng Docker: `DEPLOY.md` ở thư mục cha
+
+## Docker
+
+`Dockerfile` build ra image production (output `standalone`, chạy bằng `node server.js`, user thường, có healthcheck).
+Các biến `NEXT_PUBLIC_*` là build argument. Toàn bộ stack chạy bằng `docker-compose.yml` ở thư mục cha.
