@@ -3,6 +3,13 @@
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+const START_EVENT = 'app:navigation-start';
+
+/** Điều hướng bằng code (router.push từ nút bấm...) gọi hàm này để thanh tiến trình chạy ngay */
+export const startNavigationProgress = () => {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(START_EVENT));
+};
+
 /**
  * Thanh tiến trình mảnh ở đầu trang khi chuyển trang: bắt đầu ngay lúc bấm link nội bộ,
  * chạy hết khi URL đã đổi. Cho người dùng phản hồi tức thì kể cả khi trang mới cần tải dữ liệu.
@@ -38,8 +45,18 @@ export default function NavigationProgress() {
       }
     };
 
+    const onProgrammatic = () => {
+      const from = `${window.location.pathname}?${window.location.search.replace(/^\?/, '')}`;
+      setStartedFrom(from);
+      setTimeout(() => setStartedFrom((current) => (current === from ? null : current)), 10_000);
+    };
+
     document.addEventListener('click', onClick, { capture: true });
-    return () => document.removeEventListener('click', onClick, { capture: true });
+    window.addEventListener(START_EVENT, onProgrammatic);
+    return () => {
+      document.removeEventListener('click', onClick, { capture: true });
+      window.removeEventListener(START_EVENT, onProgrammatic);
+    };
   }, []);
 
   return (

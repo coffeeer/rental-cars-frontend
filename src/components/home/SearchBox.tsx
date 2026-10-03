@@ -2,6 +2,7 @@
 
 import { addDays, format } from 'date-fns';
 import { ArrowRight, CalendarIcon } from 'lucide-react';
+import { startNavigationProgress } from '@/components/navigation-progress';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { DateRange } from 'react-day-picker';
@@ -33,6 +34,7 @@ const SearchBox = () => {
     const to = format(date.to, 'yyyy-MM-dd');
 
     // link to search page
+    startNavigationProgress();
     router.push(`/search?startDate=${from}&endDate=${to}`, {
       scroll: false,
     });

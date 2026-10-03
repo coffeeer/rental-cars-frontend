@@ -8,6 +8,7 @@ import React, { useState, useTransition } from 'react';
 import { DateRange } from 'react-day-picker';
 
 import FilterDialog from '@/components/FilterDialog';
+import { startNavigationProgress } from '@/components/navigation-progress';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -32,6 +33,7 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
 
   // Chỉ đổi URL; server sẽ render lại kết quả. Bộ lọc nằm trên URL nên chia sẻ/bookmark được.
   const navigate = (next: Partial<SearchQuery>) => {
+    startNavigationProgress();
     startTransition(() => {
       router.push(toSearchUrl({ ...query, ...next, page: 1 }), { scroll: false });
     });

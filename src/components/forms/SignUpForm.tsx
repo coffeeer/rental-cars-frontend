@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff } from 'lucide-react';
+import { startNavigationProgress } from '@/components/navigation-progress';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -53,6 +54,7 @@ export function SignUpFrom() {
         if (data) {
           setIsLoading(false);
           toast.success('Đăng ký thành công!!!');
+          startNavigationProgress();
           router.push('/signin');
         }
 

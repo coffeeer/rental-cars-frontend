@@ -29,7 +29,7 @@ export default function AddCarPage({ params }: { params: Promise<{ slug: string 
       </div>
 
       <div className="flex items-center justify-center">
-        <div className="w-4/5">
+        <div className="w-full max-w-3xl">
           <CreateCarForm slug={slug} />
         </div>
       </div>

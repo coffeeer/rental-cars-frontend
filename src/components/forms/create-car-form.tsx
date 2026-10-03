@@ -373,9 +373,17 @@ export function CreateCarForm({ slug }: { slug: string }) {
             control={form.control}
             name="licensePlates"
             render={({ field }) => (
-              <FormItem>
+              <FormItem className="w-full max-w-xs">
                 <FormControl>
-                  <Input {...field} disabled={slug !== 'new'} />
+                  <Input
+                    {...field}
+                    disabled={slug !== 'new'}
+                    placeholder="VD: 43A-123.45"
+                    autoComplete="off"
+                    maxLength={10}
+                    className="uppercase"
+                    aria-label="Biển số xe"
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
