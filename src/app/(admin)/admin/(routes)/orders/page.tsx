@@ -23,7 +23,6 @@ const initVisibleColumns = [
 ];
 
 const OrderPage = () => {
-  // The search box matches order code or customer name
   const { params, tableState } = useServerTable({ searchColumn: 'id', filterColumns: FILTER_COLUMNS });
   const { data, isPending, isFetching } = useApiQuery<any>(queryKeys.adminOrders, GET_ALL_ORDERS, params, {
     keepPrevious: true,

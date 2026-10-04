@@ -10,7 +10,6 @@ export interface CartItem {
   // DD/MM/YYYY
   startDate: string;
   endDate: string;
-  // For estimate display only; the server always recomputes at checkout
   deposits: number;
   totalAmount: number;
 }

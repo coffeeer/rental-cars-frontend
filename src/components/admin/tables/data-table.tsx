@@ -37,7 +37,6 @@ export interface ServerTableOptions {
   onPaginationChange: OnChangeFn<PaginationState>;
   columnFilters: ColumnFiltersState;
   onColumnFiltersChange: OnChangeFn<ColumnFiltersState>;
-  /** Loading a new page (keep the old data on screen, just dim it) */
   isFetching?: boolean;
 }
 
@@ -48,7 +47,6 @@ interface DataTableProps<TData, TValue> {
   filters?: any[];
   initVisibleColumns?: string[];
   statuses?: any[];
-  /** When set, pagination + filtering + search are handled by the server */
   server?: ServerTableOptions;
 }
 

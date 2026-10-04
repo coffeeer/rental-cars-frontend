@@ -9,7 +9,6 @@ import { cn } from '@/lib/utils';
 
 import UserAvatar from './user-avatar';
 
-// Read from the client-side session instead of calling the API on every header render
 const Username = ({ className, compact }: { className?: ClassValue; compact?: boolean }) => {
   const { user } = useCurrentUser();
 

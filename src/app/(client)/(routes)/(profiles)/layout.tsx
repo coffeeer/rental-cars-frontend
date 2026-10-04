@@ -3,7 +3,6 @@ import { ReactNode } from 'react';
 
 import Sidebar from '@/components/profile/Sidebar';
 
-// Profile pages don't need to (and shouldn't) appear in search engines
 export const metadata: Metadata = {
   title: 'Tài khoản',
   robots: { index: false, follow: false },

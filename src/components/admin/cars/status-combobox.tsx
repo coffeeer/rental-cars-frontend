@@ -22,9 +22,7 @@ const StatusCombobox = ({
   carId: number;
 }) => {
   const [open, setOpen] = useState(false);
-  // The current status comes straight from props; the list refreshes itself after a status change
   const value: { key: string; value: string } = statusInit;
-
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

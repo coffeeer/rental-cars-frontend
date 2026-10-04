@@ -62,7 +62,6 @@ const Sidebar = ({ className }: { className?: string }) => {
     setIsLoggingOut(true);
     await signOut();
     toast.info('Đã đăng xuất!!!');
-    // Full reload to clear everything rendered for the old session
     window.location.assign(new URL('/', window.location.origin).href);
   };
 

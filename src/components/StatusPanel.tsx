@@ -19,7 +19,6 @@ interface StatusPanelProps {
   actions?: React.ReactNode;
 }
 
-/** Result panel (payment succeeded, failed, missing info). */
 const StatusPanel = ({
   tone,
   icon,

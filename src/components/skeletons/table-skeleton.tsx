@@ -1,6 +1,5 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-/** Skeleton for data tables: toolbar, rows and pagination. */
 const TableSkeleton = () => {
   return (
     <div className="space-y-4" aria-hidden="true">

@@ -31,7 +31,6 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
     to: parseISO(query.endDate),
   });
 
-  // Only change the URL; the server re-renders the results. Filters live in the URL so they can be shared/bookmarked.
   const navigate = (next: Partial<SearchQuery>) => {
     startNavigationProgress();
     startTransition(() => {
@@ -101,11 +100,9 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
         </PopoverContent>
       </Popover>
 
-      {/* key by URL: when quick filters change, the dialog re-initializes with the new values */}
       <FilterDialog key={toSearchUrl(query)} query={query} onApply={navigate} isPending={isPending} />
     </div>
 
-      {/* Quick filters: one click filters, no dialog needed */}
       <div
         role="toolbar"
         aria-label="Lọc nhanh"

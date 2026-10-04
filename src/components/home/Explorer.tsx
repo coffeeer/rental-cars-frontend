@@ -11,7 +11,6 @@ import OwnerRegistrationDialog from './owner-registration-dialog';
 
 const Explorer = () => {
   const { user } = useCurrentUser();
-  // Only renters (who aren't owners yet) see the owner registration button
   const isLogged = user?.role === 'TRAVELER';
 
   return (

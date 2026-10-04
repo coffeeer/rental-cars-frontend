@@ -27,7 +27,6 @@ export const clearSession = () => {
   store.dispatch(logout());
 };
 
-/** Sign out: clear the cookies on the server, then the client-side info */
 export const signOut = async () => {
   try {
     await API.post('auth/logout');

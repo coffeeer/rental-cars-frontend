@@ -34,11 +34,9 @@ const AvatarDialog = ({
   const { user } = useCurrentUser();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  // Newly picked image (not saved yet); otherwise show the current image from props
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const avatarUrl = previewUrl ?? src ?? '';
   const [fileImage, setFileImage] = useState<any>(null);
-
 
   function handleFileChange(e: any) {
     const file = e.target.files[0];
@@ -80,7 +78,6 @@ const AvatarDialog = ({
         toast.success('Cập nhật ảnh đại diện thành công');
         if (user) setSession({ ...user, avatarUrl: avatar.data?.avatarUrl });
         setIsOpen(false);
-        // Refresh server component data instead of reloading the whole page
         setPreviewUrl(null);
         router.refresh();
       } else {

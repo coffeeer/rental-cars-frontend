@@ -5,7 +5,6 @@ import type { RootState } from '@/stores/store';
 
 interface AuthState {
   user: SessionUser | null;
-  // true once the session has been read on the client (avoids flashing the "signed out" UI)
   ready: boolean;
 }
 

@@ -169,9 +169,7 @@ export const featureOptions = [
 export function CreateCarForm({ slug }: { slug: string }) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [selectedImage, setSelectedImage] = useState<any[]>([]);
-  // Preview when a new file is picked; otherwise show the car's existing image
   const [previewImages, setPreviewImages] = useState<string[] | null>(null);
-  // Brand/model and feature catalogs rarely change: cached and shared across forms
   const { data: brandData = [] } = useApiQuery<any[]>(queryKeys.brandsWithModels, GET_BRANDS_AND_MODELS, undefined, {
     staleTime: 10 * 60 * 1000,
   });
@@ -180,7 +178,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
   });
   const features = featuresPage?.data ?? [];
   const queryClient = useQueryClient();
-  // The Da Nang ward list (code 48) almost never changes: cache for a long time
   const { data: province = {} } = useQuery<any>({
     queryKey: ['provinces', 48],
     queryFn: () => axios.get('https://provinces.open-api.vn/api/p/48?depth=3').then((res) => res.data),
@@ -198,7 +195,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
     resolver: zodResolver(createCarSchema),
   });
 
-  // Upload in parallel straight to Cloudinary and wait for all to finish
   const uploadImagesToCloud = (files: File[]) =>
     Promise.all(files.map((file) => uploadImageToCloudinary(file, 'rental-cars-cloudinary/cars')));
 
@@ -239,7 +235,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
         return;
       }
 
-      // When editing a car without picking new images, keep the old ones
       const images = selectedImage.length > 0 ? await uploadImagesToCloud(selectedImage) : undefined;
       const address =
         values.ward_name && values.district_name && values.province_name
@@ -280,7 +275,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
     }
   }
 
-  // Populate the form once the data has loaded (react-hook-form's form.reset, not React setState)
   useEffect(() => {
     if (isNew) {
       form.reset({

@@ -41,13 +41,11 @@ export function SignInFrom() {
   const onSubmit = async (values: z.infer<typeof signInSchema>) => {
     setIsLoading(true);
     try {
-      // Tokens are set by the server in httpOnly cookies; the client only keeps display info
       const { data } = await API.post(AUTH_SIGNIN, values);
 
       setSession(data.user);
       toast.success('Đăng nhập thành công!!!');
 
-      // Only allow redirecting back to internal paths to avoid an open redirect
       const callbackUrl = searchParams.get('callbackUrl');
       const safeCallback =
         callbackUrl?.startsWith('/') && !callbackUrl.startsWith('//')

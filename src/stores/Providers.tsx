@@ -33,32 +33,26 @@ const markSessionChecked = () => {
 };
 
 function Providers({ children }: { children: ReactNode }) {
-  // One QueryClient per browser (created in state so it isn't shared across SSR requests)
   const [queryClient] = useState(makeQueryClient);
 
-  // Load the session + cart after mount so server and client HTML match (no hydration errors)
   useEffect(() => {
     const storedUser = readStoredUser();
 
     store.dispatch(setUser(storedUser));
     store.dispatch(hydrateCart(loadCartItems()));
 
-    // Re-sync with the server (the session may have been revoked, the role may have changed),
-    // but at most once every 5 minutes per tab so the API isn't called on every page load
     if (storedUser && shouldRecheckSession()) {
       API.get('auth/me')
         .then(async ({ data }) => {
           markSessionChecked();
           const user: SessionUser = { ...storedUser, ...data };
 
-          // Role changed (e.g. just approved as an owner): reissue the token so the proxy routes by the new role
           if (data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
 
           writeStoredUser(user);
           store.dispatch(setUser(user));
         })
         .catch(() => {
-          // the interceptor already cleared the session when refresh failed
         });
     }
   }, []);

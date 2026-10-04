@@ -12,7 +12,6 @@ export const store = configureStore({
   reducer: rootReducer,
 });
 
-// Persist the cart to localStorage on every change (only after it has been loaded from localStorage)
 let lastSavedItems = store.getState().cart.items;
 store.subscribe(() => {
   const { items, hydrated } = store.getState().cart;

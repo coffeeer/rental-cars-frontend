@@ -2,7 +2,6 @@ import React from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
 
-/** Skeleton with the same shape as CarCard to avoid layout shift. */
 const CarCardSkeleton = () => (
   <div className="flex h-full min-w-[180px] flex-col gap-4 rounded-2xl border border-border bg-card p-3 shadow-sm">
     <Skeleton className="aspect-[4/3] w-full rounded-xl" />

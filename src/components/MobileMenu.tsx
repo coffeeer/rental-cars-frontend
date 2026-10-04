@@ -33,7 +33,6 @@ const MobileMenu = () => {
     setIsOpen(!isOpen);
   };
 
-  // Close the menu once the screen is wide enough for the desktop menu
   useEffect(() => {
     if (!isOpen) return;
 

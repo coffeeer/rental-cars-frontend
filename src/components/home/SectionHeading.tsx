@@ -8,7 +8,6 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Section heading: left-aligned, description right below (no split-header). */
 const SectionHeading = ({
   title,
   description,

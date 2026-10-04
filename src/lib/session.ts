@@ -1,6 +1,5 @@
 export type UserRole = 'ADMIN' | 'CAROWNER' | 'TRAVELER';
 
-// Display info of the signed-in user. Tokens are NOT stored here but in httpOnly cookies.
 export interface SessionUser {
   id: number;
   username: string;
@@ -30,7 +29,6 @@ export const writeStoredUser = (user: SessionUser) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   } catch {
-    // localStorage may be blocked (private mode); the session still works thanks to the cookies
   }
 };
 

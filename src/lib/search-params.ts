@@ -40,7 +40,6 @@ const parseDate = (value: string | undefined, fallback: Date) => {
   return parsed && isValid(parsed) ? parsed : fallback;
 };
 
-// "300-1000" -> [300, 1000], clamped to the allowed range
 const parseRange = (value: string | undefined, bounds: [number, number]) => {
   const match = value?.match(/^(\d+)-(\d+)$/);
   if (!match) return undefined;
@@ -74,7 +73,6 @@ export const parseSearchParams = (raw: RawParams): SearchQuery => {
   };
 };
 
-/** Query string shown in the /search page URL */
 export const toSearchUrl = (query: Partial<SearchQuery>) => {
   const params = new URLSearchParams();
 
@@ -91,7 +89,6 @@ export const toSearchUrl = (query: Partial<SearchQuery>) => {
   return `/search?${params.toString()}`;
 };
 
-/** Query string sent to the backend search API */
 export const toApiQuery = (query: SearchQuery, limit = 12) => {
   const params = new URLSearchParams({
     startDate: query.startDate,
@@ -110,6 +107,5 @@ export const toApiQuery = (query: SearchQuery, limit = 12) => {
   return params.toString();
 };
 
-/** Number of rental days (including both pickup and return days) */
 export const rentalDays = (query: Pick<SearchQuery, 'startDate' | 'endDate'>) =>
   Math.round((parseISO(query.endDate).getTime() - parseISO(query.startDate).getTime()) / 86_400_000) + 1;

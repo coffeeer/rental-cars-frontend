@@ -4,7 +4,6 @@ import { clearStoredUser } from '@/lib/session';
 import { store } from '@/stores/store';
 import { logout } from '@/stores/reducers/authReducer';
 
-// Calls go through the same-origin rewrite (/api/v1 → backend), so httpOnly cookies are sent automatically
 const instance = axios.create({
   baseURL: '/api/v1/',
   timeout: 30 * 1000,
@@ -17,7 +16,6 @@ const instance = axios.create({
 
 const normalize = (url: string) => url.replace(/^\/+/, '');
 
-// Endpoints that handle authentication themselves: don't try to refresh on 401
 const NO_REFRESH = /^auth\/(signin|signup|refresh|logout)/;
 
 let refreshing: Promise<boolean> | null = null;
@@ -45,7 +43,6 @@ instance.interceptors.response.use(
 
       if (await refreshSession()) return instance(original);
 
-      // Session ended: clear the client-side display info
       clearStoredUser();
       store.dispatch(logout());
     }

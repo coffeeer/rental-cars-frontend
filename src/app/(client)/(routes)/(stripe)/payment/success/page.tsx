@@ -22,7 +22,6 @@ interface CheckoutSession {
   orderId: number | null;
 }
 
-// Verify the checkout session on the server: the backend checks with Stripe and marks the order as deposited
 const getSession = async (sessionId?: string) => {
   if (!sessionId) return null;
 

@@ -22,7 +22,6 @@ interface Profile {
   trips: number;
 }
 
-// Rendered on the server with the auth cookie: the page shows data immediately, with no client-side loading round
 const getProfile = async () => {
   try {
     return await serverFetch<Profile>('users/profile', { auth: true });

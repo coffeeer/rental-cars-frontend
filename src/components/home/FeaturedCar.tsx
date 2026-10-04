@@ -23,7 +23,6 @@ const Heading = () => (
   </div>
 );
 
-// Desktop: grid; mobile (≤640px): a horizontal swipe row with snapping so users don't scroll past 8 tall cards
 const LIST_CLASS =
   'grid grid-cols-4 gap-6 xl:grid-cols-3 md:grid-cols-2 sm:-mx-4 sm:flex sm:snap-x sm:snap-mandatory sm:gap-4 sm:overflow-x-auto sm:scroll-px-4 sm:px-4 sm:pb-3 [scrollbar-width:none]';
 const ITEM_CLASS = 'col-span-1 sm:w-[80%] sm:shrink-0 sm:snap-start';
@@ -41,7 +40,6 @@ export const FeaturedCarSkeleton = () => (
   </section>
 );
 
-// Rendered on the server (ISR 60s): the HTML already contains the car list for both users and search bots
 const FeaturedCar = async () => {
   const newestCars = await serverFetch<CarSummary[]>('cars/newest/cars', {
     revalidate: 60,

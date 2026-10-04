@@ -3,7 +3,6 @@ import type { MetadataRoute } from 'next';
 import { serverFetch } from '@/lib/server-api';
 import { SITE_URL } from '@/lib/site';
 
-// Regenerate the sitemap hourly so newly approved cars show up soon
 export const revalidate = 3600;
 
 const STATIC_PAGES = ['', '/search', '/about', '/howitwork', '/bookinghowto', '/paymenthowto', '/regu'];

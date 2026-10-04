@@ -3,10 +3,6 @@
 import type { ColumnFiltersState, PaginationState, Updater } from '@tanstack/react-table';
 import { useEffect, useMemo, useState } from 'react';
 
-/**
- * State for server-side paginated/filtered tables: returns the state for DataTable and the params sent to the API.
- * `filterColumns` are the value-filter columns (sent as "A,B"), `searchColumn` is the search box (sent as `q`).
- */
 export function useServerTable({
   searchColumn,
   filterColumns = [],
@@ -22,13 +18,11 @@ export function useServerTable({
 
   const search = (columnFilters.find((filter) => filter.id === searchColumn)?.value as string) ?? '';
 
-  // Wait for the user to finish typing before calling the API
   useEffect(() => {
     const timeout = setTimeout(() => setDebouncedSearch(search.trim()), 350);
     return () => clearTimeout(timeout);
   }, [search]);
 
-  // Changing filters/search returns to the first page (handled in the handler, no effect needed)
   const onColumnFiltersChange = (updater: Updater<ColumnFiltersState>) => {
     setColumnFilters(updater);
     setPagination((current) => (current.pageIndex === 0 ? current : { ...current, pageIndex: 0 }));

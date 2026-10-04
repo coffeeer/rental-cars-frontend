@@ -18,15 +18,12 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
   );
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
 
-
-
   const handleDownloadPDF = async () => {
     const pdfContainer = pdfRef.current;
     if (!pdfContainer) return;
 
     setIsDownloading(true);
 
-    // These two libraries are heavy (~400KB), so only load them when the user actually downloads the contract
     const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
       import('html2canvas'),
       import('jspdf'),

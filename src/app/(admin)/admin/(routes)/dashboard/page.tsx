@@ -27,7 +27,6 @@ import { cn, formatCurrency } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { queryKeys, useApiQuery } from '@/lib/query';
 
-// recharts is heavy: split into its own chunk, loaded only on the dashboard page
 const ChartSkeleton = () => <Skeleton className="h-[300px] w-full" />;
 const RevenueStatistics = dynamic(
   () => import('@/components/admin/dashboard/revenue-statistics'),
@@ -43,10 +42,8 @@ const DashboardPage = () => {
     new Date(new Date().getFullYear(), 0, 1),
   );
   const [toDay, setToDay] = useState<Date | undefined>(new Date());
-  // "Today" is fixed for the page's lifetime; don't call Date.now() on every render
   const [today] = useState(() => new Date());
 
-  // The two queries run in parallel and are cached, so returning to the dashboard shows instantly
   const { data: analytics } = useApiQuery<any>([...queryKeys.adminAnalytics, 'cards'], GET_ANALYTICS);
   const { data: carIsRenting } = useApiQuery<any[]>([...queryKeys.adminAnalytics, 'renting'], GET_ALL_CAR_IS_RENTING);
 

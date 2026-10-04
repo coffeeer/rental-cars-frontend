@@ -10,9 +10,7 @@ const API_URL =
 const ACCESS_COOKIE = 'access_token';
 const REFRESH_COOKIE = 'refresh_token';
 
-// Requires sign-in
 const PROTECTED_PREFIXES = ['/profile', '/mytrips', '/resetpw', '/payment', '/mycars', '/myorders', '/admin'];
-// Owners (or admins) only
 const OWNER_PREFIXES = ['/mycars', '/myorders'];
 const AUTH_PAGES = ['/signin', '/signup'];
 
@@ -24,7 +22,6 @@ interface Session {
   exp: number;
 }
 
-// Only decode the payload to route the UI; real permissions are always checked by the backend via the JWT signature
 const readSession = (token?: string): Session | null => {
   if (!token) return null;
 
@@ -70,8 +67,6 @@ export async function proxy(request: NextRequest) {
   let setCookies: string[] = [];
   const requestHeaders = new Headers(request.headers);
 
-  // Access token expired but a refresh token remains: refresh right here so the server-rendered page
-  // (and later API requests) use the new token and the user isn't kicked to the sign-in page.
   if (!session && request.cookies.has(REFRESH_COOKIE)) {
     const refreshed = await refreshTokens(request);
     setCookies = refreshed.setCookies;
@@ -114,7 +109,6 @@ export async function proxy(request: NextRequest) {
     response = NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  // Forward the new cookies (or the cookie-clearing instruction when refresh fails) to the browser
   setCookies.forEach((cookie) => response.headers.append('set-cookie', cookie));
 
   return response;

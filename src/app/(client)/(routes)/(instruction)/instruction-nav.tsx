@@ -25,7 +25,6 @@ const sidebar: { title: string; href: string }[] = [
   },
 ];
 
-// The only part that must run on the client: knows the current path to highlight the active item
 export default function InstructionNav() {
   const pathname = usePathname();
 

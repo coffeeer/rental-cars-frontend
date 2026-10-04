@@ -19,7 +19,6 @@ import { OrderDetailStatusEnum } from '@/types/enums';
 import BackButton from '@/components/back-button';
 import ReviewDialog from '@/components/review-dialog';
 
-// The contract only makes sense once the owner has confirmed the trip
 const CONTRACT_STATUSES = ['CONFIRMED', 'RECEIVED', 'COMPLETED'];
 
 const OrderPage = () => {

@@ -12,10 +12,6 @@ interface CarGalleryProps {
   name: string;
 }
 
-/**
- * Desktop: one large image + 3 small ones of equal height. Mobile: horizontal swipe with a counter.
- * Click any image to open the fullscreen viewer (←/→ keys, Esc).
- */
 const CarGallery = ({ images, name }: CarGalleryProps) => {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const [slide, setSlide] = useState(0);
@@ -40,7 +36,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [viewerIndex, step]);
 
-  // Only update state when moving to another image (not on every scrolled pixel)
   const onTrackScroll = () => {
     const track = trackRef.current;
     if (!track) return;
@@ -141,7 +136,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
         </span>
       </div>
 
-      {/* Fullscreen viewer */}
       <Dialog open={viewerIndex !== null} onOpenChange={(value) => !value && setViewerIndex(null)}>
         <DialogContent className="flex h-[100dvh] max-h-none w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-none bg-black/95 p-0 text-white md:p-0 [&>button:last-child]:hidden">
           <DialogTitle className="sr-only">Ảnh xe {name}</DialogTitle>

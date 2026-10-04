@@ -11,7 +11,6 @@ import TableSkeleton from '@/components/skeletons/table-skeleton';
 import { GET_ALL_MY_CAR } from '@/lib/api-constants';
 import { queryKeys, useApiQuery } from '@/lib/query';
 
-// Declared outside the component so a new array isn't created on every render (DataTable depends on the reference)
 const filterCars = [{ status }, { fuel }];
 const initVisibleColumns = ['id', 'CarImage', 'name', 'licensePlates', 'status', 'fuel', 'pricePerDay', 'actions'];
 

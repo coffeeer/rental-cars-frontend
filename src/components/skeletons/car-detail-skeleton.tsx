@@ -1,6 +1,5 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-/** Skeleton for the car detail page: tabs, images, info and the booking panel. */
 const CarDetailSkeleton = () => (
   <div className="flex flex-col gap-6" aria-hidden="true">
     <Skeleton className="h-12 w-full rounded-xl" />

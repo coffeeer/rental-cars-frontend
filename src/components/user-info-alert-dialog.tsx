@@ -32,7 +32,6 @@ export function UserInfoAlertDialog({
   const [loaded, setLoaded] = useState<boolean>(false);
   const { isLoggedIn } = useCurrentUser();
 
-  // Only fetch when the user opens the dialog (and is signed in), not as soon as the page renders
   async function getUser() {
     try {
       if (!userId || !isLoggedIn || loaded) {

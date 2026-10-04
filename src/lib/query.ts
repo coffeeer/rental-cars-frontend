@@ -19,7 +19,6 @@ export const apiErrorMessage = (error: any) =>
 
 export const makeQueryClient = () =>
   new QueryClient({
-    // Report errors in one place instead of try/catch + toast on every page
     queryCache: new QueryCache({
       onError: (error: any) => {
         if (error?.statusCode !== 401) toast.error(apiErrorMessage(error));
@@ -30,7 +29,6 @@ export const makeQueryClient = () =>
     }),
     defaultOptions: {
       queries: {
-        // Going back to a viewed page shows the cached data immediately while refreshing in the background
         staleTime: 30 * 1000,
         gcTime: 5 * 60 * 1000,
         retry: (failureCount, error: any) =>
@@ -40,7 +38,6 @@ export const makeQueryClient = () =>
     },
   });
 
-/** Cache keys by data group: invalidate the whole group after a change */
 export const queryKeys = {
   adminUsers: ['admin', 'users'] as const,
   adminCars: ['admin', 'cars'] as const,

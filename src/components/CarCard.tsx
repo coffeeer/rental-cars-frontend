@@ -6,7 +6,6 @@ import React from 'react';
 import { cn, formatCurrency, formatDateToDMY, formatNumberToCurrency } from '@/lib/utils';
 import { FuelEnum, TransmissionEnum } from '@/types/enums';
 
-
 interface CarCardProps {
   slug: string;
   thumbnail: string;
@@ -20,9 +19,7 @@ interface CarCardProps {
   rating: number;
   status: string;
   orderDetails?: any[];
-  /** Number of days being searched (search page), used to show the total price */
   days?: number;
-  /** Image to load eagerly (first card in the viewport) */
   priority?: boolean;
 }
 
@@ -109,7 +106,6 @@ const CarCard = ({
             )}
 
             {orderDetails.length > 0 && (
-              // Static text instead of a tooltip: tooltips don't work on touch screens
               <span>
                 {orderDetails.length} lịch đặt sắp tới · gần nhất {formatDateToDMY(orderDetails[0].startDate)}
               </span>
