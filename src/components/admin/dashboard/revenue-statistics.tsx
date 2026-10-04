@@ -15,7 +15,7 @@ import {
 import { GET_REVENUE_ANALYTICS } from '@/lib/api-constants';
 import { queryKeys, useApiQuery } from '@/lib/query';
 
-// 380000 -> 380K, 2500000 -> 2,5 tr: trục gọn, không tràn khung
+// 380000 -> 380K, 2500000 -> 2.5M: compact axis that doesn't overflow
 const compactMoney = (value: number) =>
   value >= 1_000_000
     ? `${(value / 1_000_000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr`

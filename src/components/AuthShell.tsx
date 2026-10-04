@@ -12,7 +12,7 @@ interface AuthShellProps {
   footer: React.ReactNode;
 }
 
-/** Khung dùng chung cho đăng nhập / đăng ký: ảnh bên trái, form bên phải. */
+/** Shared shell for sign-in / sign-up: image on the left, form on the right. */
 const AuthShell = ({ title, description, children, footer }: AuthShellProps) => {
   return (
     <div className="grid h-[100dvh] w-full grid-cols-2 overflow-y-auto bg-background lg:grid-cols-1">

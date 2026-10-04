@@ -15,10 +15,10 @@ const bannerImgList: string[] = [
 
 const HeroCarousel = () => {
   const [current, setCurrent] = useState<number>(0);
-  // Chỉ tải ảnh của các slide khác sau khi trang đã hiển thị để ưu tiên ảnh đầu (LCP)
+  // Only load the other slides' images after the page has rendered, to prioritize the first image (LCP)
   const [loadRest, setLoadRest] = useState<boolean>(false);
 
-  // Chuyển ảnh lần lượt, dừng hẳn nếu người dùng bật giảm chuyển động
+  // Cycle through images, and stop entirely if the user prefers reduced motion
   useEffect(() => {
     const timeout = setTimeout(() => setLoadRest(true), 1500);
 
@@ -57,7 +57,7 @@ const HeroCarousel = () => {
           ),
       )}
 
-      {/* Lớp phủ đậm bên trái để chữ luôn đạt tương phản */}
+      {/* Darker overlay on the left so the text always has enough contrast */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10 md:from-black/70 md:via-black/50 md:to-black/30" />
 
       <div className="relative flex max-w-[640px] animate-fade-up flex-col items-start gap-5 px-16 pb-24 pt-16 md:px-6 md:pb-20">
@@ -76,7 +76,7 @@ const HeroCarousel = () => {
         </Link>
       </div>
 
-      {/* Chỉ báo slide */}
+      {/* Slide indicators */}
       <div className="absolute bottom-20 left-16 flex gap-2 md:bottom-16 md:left-6">
         {bannerImgList.map((src, index) => (
           <button

@@ -4,7 +4,7 @@ import HopDongThueXe from '@/common/pdf/hop-dong-thue-xe';
 
 export const metadata: Metadata = { title: 'Hợp đồng thuê xe' };
 
-// Khách thuê xem hợp đồng của từng chuyến; backend chỉ trả dữ liệu cho người thuê, chủ xe và admin
+// The renter views each trip's contract; the backend only returns data to the renter, the owner and admins
 export default async function TravelerContractPage({
   params,
 }: {

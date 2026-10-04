@@ -86,7 +86,7 @@ const FilterDialog = ({ query, onApply, isPending, className }: FilterDialogProp
 
   const activeCount = [query.sort, query.price, query.seats, query.years].filter(Boolean).length;
 
-  // Khoảng bằng đúng biên mặc định thì coi như không lọc để URL gọn
+  // A range equal to the default bounds counts as no filter, keeping the URL short
   const asFilter = (value: [number, number], bounds: [number, number]) =>
     value[0] === bounds[0] && value[1] === bounds[1] ? undefined : value;
 

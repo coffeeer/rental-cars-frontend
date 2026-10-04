@@ -26,7 +26,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
 
     setIsDownloading(true);
 
-    // Hai thư viện này nặng (~400KB) nên chỉ tải khi người dùng thực sự bấm tải hợp đồng
+    // These two libraries are heavy (~400KB), so only load them when the user actually downloads the contract
     const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
       import('html2canvas'),
       import('jspdf'),

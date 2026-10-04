@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: 'Tìm xe tự lái',
   description:
     'Tìm và so sánh xe ô tô tự lái còn trống tại Đà Nẵng theo ngày, mức giá, số chỗ và năm sản xuất.',
-  // Mọi biến thể bộ lọc đều quy về một URL chuẩn để tránh nội dung trùng lặp
+  // Every filter variant maps to one canonical URL to avoid duplicate content
   alternates: { canonical: '/search' },
 };
 
@@ -69,7 +69,7 @@ const Pagination = ({ query, totalPages }: { query: SearchQuery; totalPages: num
 };
 
 const SearchResults = async ({ query }: { query: SearchQuery }) => {
-  // Lịch trống thay đổi thường xuyên nên chỉ cache ngắn
+  // Availability changes often, so only cache briefly
   const result = await serverFetch<Paginated<CarSummary>>(`cars/search/cars?${toApiQuery(query)}`, {
     revalidate: 30,
     tags: ['cars'],
@@ -129,7 +129,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
         <SearchToolbar query={query} />
       </header>
 
-      {/* key theo query: đổi bộ lọc/trang sẽ hiện skeleton ngay trong lúc server tải kết quả mới */}
+      {/* key by query: changing filters/page shows the skeleton right away while the server loads new results */}
       <Suspense
         key={toApiQuery(query)}
         fallback={

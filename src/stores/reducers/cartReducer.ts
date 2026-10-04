@@ -10,7 +10,7 @@ export interface CartItem {
   // DD/MM/YYYY
   startDate: string;
   endDate: string;
-  // Chỉ để hiển thị ước tính; server luôn tính lại khi thanh toán
+  // For estimate display only; the server always recomputes at checkout
   deposits: number;
   totalAmount: number;
 }
@@ -37,7 +37,7 @@ export const saveCartItems = (items: CartItem[]) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items }));
   } catch {
-    // bỏ qua khi localStorage không dùng được
+    // ignore when localStorage is unavailable
   }
 };
 

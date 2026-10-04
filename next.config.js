@@ -1,7 +1,7 @@
 /**
- * Backend được proxy qua cùng origin với frontend (/api/v1/*) để:
- * - cookie httpOnly chứa token là cookie first-party, trình duyệt tự gửi kèm;
- * - không cần CORS khi gọi API từ trình duyệt.
+ * The backend is proxied through the frontend's origin (/api/v1/*) so that:
+ * - the httpOnly token cookies are first-party and sent automatically by the browser;
+ * - no CORS is needed when calling the API from the browser.
  */
 const API_URL =
   process.env.API_URL ||
@@ -11,7 +11,7 @@ const CLOUDINARY_CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dj1v6
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Build gọn cho Docker: chỉ đóng gói file thực sự dùng (chạy bằng `node server.js`)
+  // Slim Docker build: only bundles files actually used (run with `node server.js`)
   output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
@@ -33,7 +33,7 @@ const nextConfig = {
     ],
   },
   experimental: {
-    // Chỉ bundle những icon/component thực sự dùng
+    // Only bundle the icons/components actually used
     optimizePackageImports: ['lucide-react', 'date-fns', 'recharts', '@radix-ui/react-icons'],
   },
   async rewrites() {

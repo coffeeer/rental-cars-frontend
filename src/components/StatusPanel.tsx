@@ -19,7 +19,7 @@ interface StatusPanelProps {
   actions?: React.ReactNode;
 }
 
-/** Khung kết quả (thanh toán thành công, thất bại, thiếu thông tin). */
+/** Result panel (payment succeeded, failed, missing info). */
 const StatusPanel = ({
   tone,
   icon,

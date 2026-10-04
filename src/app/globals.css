@@ -4,9 +4,9 @@
 
 @layer base {
   /*
-   * Design tokens (HSL, dạng "H S% L%" để dùng với hsl(var(--x) / alpha)).
-   * Một màu nhấn duy nhất: xanh cobalt (--primary). Trạng thái dùng success/warning/destructive.
-   * Bo góc: nút và ô nhập = --radius (10px), card = rounded-2xl (16px), ảnh trong card = rounded-xl (12px).
+   * Design tokens (HSL, as "H S% L%" for use with hsl(var(--x) / alpha)).
+   * A single accent color: cobalt blue (--primary). Statuses use success/warning/destructive.
+   * Radii: buttons and inputs = --radius (10px), cards = rounded-2xl (16px), images in cards = rounded-xl (12px).
    */
   :root {
     --background: 210 20% 98%;
@@ -76,11 +76,11 @@
   }
 }
 
-/* Trang cuộn bằng chính cửa sổ trình duyệt (không cuộn trong div) để trình duyệt nhớ vị trí cuộn
-   khi Back, thanh địa chỉ mobile tự thu gọn và anchor (#search) hoạt động chính xác */
+/* The page scrolls with the browser window itself (not inside a div) so the browser remembers the scroll position
+   on Back, the mobile address bar collapses and anchors (#search) work correctly */
 html {
   scroll-behavior: smooth;
-  /* chừa chỗ cho header sticky khi nhảy tới anchor */
+  /* leave room for the sticky header when jumping to an anchor */
   scroll-padding-top: 5rem;
 }
 
@@ -153,7 +153,7 @@ input {
 }
 
 /* Scroll reveal: phần tử xuất hiện khi cuộn tới (xem components/reveal.tsx) */
-/* Không bao giờ ẩn nội dung chờ JavaScript: chỉ chạy hiệu ứng khi trình duyệt hỗ trợ scroll-driven animation */
+/* Never hide content waiting on JavaScript: only run the effect when the browser supports scroll-driven animation */
 @supports (animation-timeline: view()) {
   .reveal {
     animation: reveal-up linear both;

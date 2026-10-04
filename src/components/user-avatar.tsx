@@ -3,7 +3,7 @@ import React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 
-// Màu nền cố định theo tên để cùng một người luôn có cùng màu
+// Background color is fixed by name so the same person always gets the same color
 const PALETTE = [
   'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-200',
   'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200',
@@ -30,7 +30,7 @@ interface UserAvatarProps {
   className?: string;
 }
 
-/** Ảnh đại diện; không có ảnh (hoặc ảnh lỗi) thì hiện chữ cái đầu của tên */
+/** Avatar; with no image (or a broken one) shows the first letter of the name */
 const UserAvatar = ({ name, src, className }: UserAvatarProps) => (
   <Avatar className={cn('h-10 w-10', className)}>
     {src && <AvatarImage src={src} alt={name ?? 'Ảnh đại diện'} className="object-cover" />}

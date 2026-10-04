@@ -169,9 +169,9 @@ export const featureOptions = [
 export function CreateCarForm({ slug }: { slug: string }) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [selectedImage, setSelectedImage] = useState<any[]>([]);
-  // Ảnh xem trước khi chọn file mới; chưa chọn thì hiển thị ảnh hiện có của xe
+  // Preview when a new file is picked; otherwise show the car's existing image
   const [previewImages, setPreviewImages] = useState<string[] | null>(null);
-  // Danh mục hãng/mẫu xe và tính năng ít thay đổi: cache dùng chung giữa các form
+  // Brand/model and feature catalogs rarely change: cached and shared across forms
   const { data: brandData = [] } = useApiQuery<any[]>(queryKeys.brandsWithModels, GET_BRANDS_AND_MODELS, undefined, {
     staleTime: 10 * 60 * 1000,
   });
@@ -180,7 +180,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
   });
   const features = featuresPage?.data ?? [];
   const queryClient = useQueryClient();
-  // Danh sách phường/xã Đà Nẵng (mã 48) gần như không đổi: cache lâu
+  // The Da Nang ward list (code 48) almost never changes: cache for a long time
   const { data: province = {} } = useQuery<any>({
     queryKey: ['provinces', 48],
     queryFn: () => axios.get('https://provinces.open-api.vn/api/p/48?depth=3').then((res) => res.data),
@@ -198,7 +198,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
     resolver: zodResolver(createCarSchema),
   });
 
-  // Upload song song thẳng lên Cloudinary và chờ tất cả xong
+  // Upload in parallel straight to Cloudinary and wait for all to finish
   const uploadImagesToCloud = (files: File[]) =>
     Promise.all(files.map((file) => uploadImageToCloudinary(file, 'rental-cars-cloudinary/cars')));
 
@@ -239,7 +239,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
         return;
       }
 
-      // Khi sửa xe mà không chọn ảnh mới thì giữ nguyên ảnh cũ
+      // When editing a car without picking new images, keep the old ones
       const images = selectedImage.length > 0 ? await uploadImagesToCloud(selectedImage) : undefined;
       const address =
         values.ward_name && values.district_name && values.province_name
@@ -280,7 +280,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
     }
   }
 
-  // Nạp dữ liệu vào form khi tải xong (form.reset của react-hook-form, không phải setState của React)
+  // Populate the form once the data has loaded (react-hook-form's form.reset, not React setState)
   useEffect(() => {
     if (isNew) {
       form.reset({
@@ -479,7 +479,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
                           )}
                           disabled={slug !== 'new'}
                         >
-                          {/* eslint-disable-next-line react-hooks/incompatible-library -- watch() của react-hook-form chưa hỗ trợ React Compiler */}
+                          {/* eslint-disable-next-line react-hooks/incompatible-library -- react-hook-form's watch() doesn't support React Compiler yet */}
                           {form.watch('brandId')
                             ? field.value
                               ? brandData

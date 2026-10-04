@@ -6,7 +6,7 @@ import { useCallback } from 'react';
 import { setSession, useCurrentUser } from '@/lib/auth-client';
 import { API } from '@/services';
 
-/** Cập nhật hồ sơ của chính mình rồi làm mới dữ liệu đã render ở server */
+/** Update your own profile, then refresh the server-rendered data */
 export const useUpdateProfile = () => {
   const router = useRouter();
   const { user } = useCurrentUser();

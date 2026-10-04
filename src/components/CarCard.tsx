@@ -20,9 +20,9 @@ interface CarCardProps {
   rating: number;
   status: string;
   orderDetails?: any[];
-  /** Số ngày đang tìm (trang tìm kiếm) để hiện tổng tiền */
+  /** Number of days being searched (search page), used to show the total price */
   days?: number;
-  /** Ảnh ưu tiên tải sớm (thẻ đầu tiên trong màn hình) */
+  /** Image to load eagerly (first card in the viewport) */
   priority?: boolean;
 }
 
@@ -109,7 +109,7 @@ const CarCard = ({
             )}
 
             {orderDetails.length > 0 && (
-              // Chữ tĩnh thay cho tooltip: tooltip không dùng được trên màn hình cảm ứng
+              // Static text instead of a tooltip: tooltips don't work on touch screens
               <span>
                 {orderDetails.length} lịch đặt sắp tới · gần nhất {formatDateToDMY(orderDetails[0].startDate)}
               </span>

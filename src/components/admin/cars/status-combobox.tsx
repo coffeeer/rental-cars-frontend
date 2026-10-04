@@ -22,7 +22,7 @@ const StatusCombobox = ({
   carId: number;
 }) => {
   const [open, setOpen] = useState(false);
-  // Trạng thái hiện tại lấy thẳng từ props; danh sách tự làm mới sau khi đổi trạng thái
+  // The current status comes straight from props; the list refreshes itself after a status change
   const value: { key: string; value: string } = statusInit;
 
 

@@ -28,7 +28,7 @@ const Header = () => {
 
             {/* login */}
             {!ready ? (
-              // Giữ chỗ trong lúc đọc session để header không bị nhảy bố cục
+              // Placeholder while the session loads so the header doesn't shift
               <div className="h-10 w-[236px] lg:hidden" aria-hidden />
             ) : isLogged ? (
               <div className="flex items-center justify-between gap-3">

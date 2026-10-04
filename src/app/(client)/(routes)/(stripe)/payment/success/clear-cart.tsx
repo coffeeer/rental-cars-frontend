@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useAppDispatch } from '@/stores/hooks';
 import { clearCart } from '@/stores/reducers/cartReducer';
 
-// Đơn đã được tạo và thanh toán ở server, chỉ cần dọn giỏ hàng phía client
+// The order was created and paid on the server; only the client-side cart needs clearing
 export default function ClearCartOnMount() {
   const dispatch = useAppDispatch();
 

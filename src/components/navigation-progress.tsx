@@ -5,21 +5,21 @@ import { useEffect, useState } from 'react';
 
 const START_EVENT = 'app:navigation-start';
 
-/** Điều hướng bằng code (router.push từ nút bấm...) gọi hàm này để thanh tiến trình chạy ngay */
+/** Programmatic navigation (router.push from buttons...) calls this so the progress bar starts right away */
 export const startNavigationProgress = () => {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(START_EVENT));
 };
 
 /**
- * Thanh tiến trình mảnh ở đầu trang khi chuyển trang: bắt đầu ngay lúc bấm link nội bộ,
- * chạy hết khi URL đã đổi. Cho người dùng phản hồi tức thì kể cả khi trang mới cần tải dữ liệu.
+ * Thin progress bar at the top of the page during navigation: starts the moment an internal link is clicked,
+ * and completes when the URL has changed. Gives instant feedback even when the new page needs to load data.
  */
 export default function NavigationProgress() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentUrl = `${pathname}?${searchParams.toString()}`;
 
-  // URL tại thời điểm bấm link. Còn bằng URL hiện tại = đang tải; khác = đã chuyển xong
+  // URL at the moment the link was clicked. Equal to the current URL = still loading; different = navigation done
   const [startedFrom, setStartedFrom] = useState<string | null>(null);
   const loading = startedFrom === currentUrl;
   const done = startedFrom !== null && !loading;
@@ -40,7 +40,7 @@ export default function NavigationProgress() {
       if (sameOrigin && !samePage) {
         const from = `${window.location.pathname}?${window.location.search.replace(/^\?/, '')}`;
         setStartedFrom(from);
-        // Điều hướng bị huỷ/chuyển về chính trang này thì không để thanh treo mãi
+        // If navigation is cancelled/returns to this same page, don't leave the bar hanging forever
         setTimeout(() => setStartedFrom((current) => (current === from ? null : current)), 10_000);
       }
     };
@@ -65,7 +65,7 @@ export default function NavigationProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] overflow-hidden"
       style={{
         opacity: loading ? 1 : 0,
-        // Khi xong: chạy hết thanh rồi mới mờ dần
+        // When done: fill the bar, then fade out
         transition: done ? 'opacity 300ms ease 200ms' : 'opacity 150ms',
       }}
       onTransitionEnd={(event) => {

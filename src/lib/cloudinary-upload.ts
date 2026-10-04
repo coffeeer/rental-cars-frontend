@@ -3,8 +3,8 @@ import axios from 'axios';
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 /**
- * Upload ảnh thẳng từ trình duyệt lên Cloudinary (unsigned preset) và trả về URL https.
- * Ảnh không đi qua backend nên request API nhỏ và nhanh.
+ * Upload an image straight from the browser to Cloudinary (unsigned preset) and return the https URL.
+ * The image doesn't go through the backend, so API requests stay small and fast.
  */
 export async function uploadImageToCloudinary(file: File, folder: string): Promise<string> {
   if (!file.type.startsWith('image/')) throw new Error('Chỉ chấp nhận file ảnh');

@@ -22,12 +22,12 @@ export const clearSession = () => {
   try {
     sessionStorage.removeItem('session-checked-at');
   } catch {
-    // bỏ qua
+    // ignore
   }
   store.dispatch(logout());
 };
 
-/** Đăng xuất: xoá cookie ở server rồi xoá thông tin phía client */
+/** Sign out: clear the cookies on the server, then the client-side info */
 export const signOut = async () => {
   try {
     await API.post('auth/logout');

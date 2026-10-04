@@ -46,7 +46,7 @@ const BookingPanel = ({ car, bookedRanges }: BookingPanelProps) => {
   const { isLoggedIn, user } = useCurrentUser();
   const isInCart = useAppSelector(selectIsInCart(car.id));
 
-  // Ngày mặc định phụ thuộc múi giờ nên chỉ tính ở trình duyệt (server chạy UTC, người dùng UTC+7)
+  // Default dates depend on the timezone, so they're only computed in the browser (server runs UTC, users are UTC+7)
   const today = useClientToday();
   const [picked, setDate] = useState<DateRange | undefined>();
   const date: DateRange | undefined =

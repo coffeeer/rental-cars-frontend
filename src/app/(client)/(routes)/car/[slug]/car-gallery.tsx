@@ -13,8 +13,8 @@ interface CarGalleryProps {
 }
 
 /**
- * Desktop: ảnh lớn + 3 ảnh nhỏ cùng chiều cao. Mobile: vuốt ngang có số thứ tự.
- * Bấm vào ảnh bất kỳ để mở trình xem toàn màn hình (phím ←/→, Esc).
+ * Desktop: one large image + 3 small ones of equal height. Mobile: horizontal swipe with a counter.
+ * Click any image to open the fullscreen viewer (←/→ keys, Esc).
  */
 const CarGallery = ({ images, name }: CarGalleryProps) => {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -40,7 +40,7 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [viewerIndex, step]);
 
-  // Chỉ cập nhật state khi sang ảnh khác (không cập nhật theo từng pixel cuộn)
+  // Only update state when moving to another image (not on every scrolled pixel)
   const onTrackScroll = () => {
     const track = trackRef.current;
     if (!track) return;
@@ -141,7 +141,7 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
         </span>
       </div>
 
-      {/* Trình xem toàn màn hình */}
+      {/* Fullscreen viewer */}
       <Dialog open={viewerIndex !== null} onOpenChange={(value) => !value && setViewerIndex(null)}>
         <DialogContent className="flex h-[100dvh] max-h-none w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-none bg-black/95 p-0 text-white md:p-0 [&>button:last-child]:hidden">
           <DialogTitle className="sr-only">Ảnh xe {name}</DialogTitle>

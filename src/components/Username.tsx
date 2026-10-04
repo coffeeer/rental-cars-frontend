@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 
 import UserAvatar from './user-avatar';
 
-// Lấy thông tin từ session ở client, không gọi API mỗi lần render header
+// Read from the client-side session instead of calling the API on every header render
 const Username = ({ className, compact }: { className?: ClassValue; compact?: boolean }) => {
   const { user } = useCurrentUser();
 

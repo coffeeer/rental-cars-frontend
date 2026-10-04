@@ -8,8 +8,8 @@ module.exports = {
     './src/**/*.{ts,tsx}',
   ],
   theme: {
-    // Breakpoint max-width (desktop-first). Phải khai báo từ lớn đến nhỏ
-    // để breakpoint nhỏ hơn ghi đè breakpoint lớn hơn khi màn hình hẹp.
+    // max-width breakpoints (desktop-first). Must be declared from largest to smallest
+    // so smaller breakpoints override larger ones on narrow screens.
     screens: {
       '2xl': { max: '1536px' },
       xl: { max: '1280px' },

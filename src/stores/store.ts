@@ -12,7 +12,7 @@ export const store = configureStore({
   reducer: rootReducer,
 });
 
-// Lưu giỏ hàng xuống localStorage mỗi khi thay đổi (chỉ sau khi đã nạp từ localStorage lên)
+// Persist the cart to localStorage on every change (only after it has been loaded from localStorage)
 let lastSavedItems = store.getState().cart.items;
 store.subscribe(() => {
   const { items, hydrated } = store.getState().cart;

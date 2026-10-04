@@ -36,7 +36,7 @@ const RentalCart = () => {
   const handlePayment = async () => {
     setIsLoading(true);
     try {
-      // Server tự tính tiền và tạo đơn chờ thanh toán; client chỉ gửi xe + ngày thuê
+      // The server computes the price and creates the pending-payment order; the client only sends cars + rental dates
       const { data } = await API.post(CHECKOUT, {
         items: cars.map(({ carId, startDate, endDate }) => ({
           carId,
@@ -47,7 +47,7 @@ const RentalCart = () => {
 
       if (!data?.url) throw new Error('Không tạo được phiên thanh toán');
 
-      // Chuyển thẳng tới trang thanh toán của Stripe (không cần tải Stripe.js)
+      // Redirect straight to Stripe's checkout page (no Stripe.js needed)
       window.location.assign(data.url);
     } catch (error: any) {
       const message = Array.isArray(error?.message)

@@ -8,7 +8,7 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Tiêu đề section: căn trái, mô tả đặt ngay dưới (không dùng split-header). */
+/** Section heading: left-aligned, description right below (no split-header). */
 const SectionHeading = ({
   title,
   description,

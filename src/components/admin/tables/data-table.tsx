@@ -37,7 +37,7 @@ export interface ServerTableOptions {
   onPaginationChange: OnChangeFn<PaginationState>;
   columnFilters: ColumnFiltersState;
   onColumnFiltersChange: OnChangeFn<ColumnFiltersState>;
-  /** Đang tải trang mới (giữ dữ liệu cũ trên màn hình, chỉ làm mờ) */
+  /** Loading a new page (keep the old data on screen, just dim it) */
   isFetching?: boolean;
 }
 
@@ -48,7 +48,7 @@ interface DataTableProps<TData, TValue> {
   filters?: any[];
   initVisibleColumns?: string[];
   statuses?: any[];
-  /** Có giá trị thì phân trang + lọc + tìm kiếm do server xử lý */
+  /** When set, pagination + filtering + search are handled by the server */
   server?: ServerTableOptions;
 }
 
@@ -66,7 +66,7 @@ export function DataTable<TData, TValue>({
   const [sorting, setSorting] = useState<SortingState>([]);
   const columnFilters = server?.columnFilters ?? localColumnFilters;
 
-  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table chưa hỗ trợ React Compiler
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table doesn't support React Compiler yet
   const table = useReactTable({
     data,
     columns,

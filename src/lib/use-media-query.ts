@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/** Theo dõi media query, trả về false khi render phía server. */
+/** Track a media query; returns false when rendering on the server. */
 export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     (onChange) => {

@@ -83,7 +83,7 @@ const Advantage = () => {
         className="mb-8"
       />
 
-      {/* Bento: 6 nội dung, 6 ô (2+1, 1+2, 2+1 trên desktop; 1 cột trên mobile) */}
+      {/* Bento: 6 items, 6 cells (2+1, 1+2, 2+1 on desktop; 1 column on mobile) */}
       <div className="grid grid-cols-3 gap-4 lg:grid-cols-1">
         {advantageList.map(({ image, title, content, wide, tone }, index) => (
           <Reveal
@@ -95,7 +95,7 @@ const Advantage = () => {
               className={cn(
                 'flex h-full items-center gap-6 rounded-2xl border p-6 transition-transform duration-300 hover:-translate-y-1',
                 !wide && 'flex-col items-start justify-between',
-                // Mobile: hàng ngang gọn (minh hoạ nhỏ bên trái) thay vì ô cao với minh hoạ lớn
+                // Mobile: a compact horizontal row (small illustration on the left) instead of a tall cell with a large illustration
                 'sm:flex-row-reverse sm:items-center sm:justify-end sm:gap-4 sm:p-4',
                 toneClass[tone],
               )}

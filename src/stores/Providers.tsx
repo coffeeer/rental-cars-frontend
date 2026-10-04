@@ -28,37 +28,37 @@ const markSessionChecked = () => {
   try {
     sessionStorage.setItem(SESSION_CHECK_KEY, String(Date.now()));
   } catch {
-    // bỏ qua
+    // ignore
   }
 };
 
 function Providers({ children }: { children: ReactNode }) {
-  // Mỗi trình duyệt một QueryClient (tạo trong state để không dùng chung giữa các request SSR)
+  // One QueryClient per browser (created in state so it isn't shared across SSR requests)
   const [queryClient] = useState(makeQueryClient);
 
-  // Nạp session + giỏ hàng sau khi mount để HTML server và client giống nhau (không lỗi hydration)
+  // Load the session + cart after mount so server and client HTML match (no hydration errors)
   useEffect(() => {
     const storedUser = readStoredUser();
 
     store.dispatch(setUser(storedUser));
     store.dispatch(hydrateCart(loadCartItems()));
 
-    // Đồng bộ lại với server (phiên có thể đã bị thu hồi, vai trò có thể đã đổi),
-    // nhưng tối đa 5 phút một lần mỗi tab để không gọi API ở mọi lần tải trang
+    // Re-sync with the server (the session may have been revoked, the role may have changed),
+    // but at most once every 5 minutes per tab so the API isn't called on every page load
     if (storedUser && shouldRecheckSession()) {
       API.get('auth/me')
         .then(async ({ data }) => {
           markSessionChecked();
           const user: SessionUser = { ...storedUser, ...data };
 
-          // Vai trò đổi (ví dụ vừa được duyệt làm chủ xe): cấp lại token để proxy điều hướng theo vai trò mới
+          // Role changed (e.g. just approved as an owner): reissue the token so the proxy routes by the new role
           if (data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
 
           writeStoredUser(user);
           store.dispatch(setUser(user));
         })
         .catch(() => {
-          // interceptor đã xoá session khi không refresh được
+          // the interceptor already cleared the session when refresh failed
         });
     }
   }, []);

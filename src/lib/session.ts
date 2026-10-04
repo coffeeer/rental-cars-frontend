@@ -1,6 +1,6 @@
 export type UserRole = 'ADMIN' | 'CAROWNER' | 'TRAVELER';
 
-// Thông tin hiển thị của người dùng đã đăng nhập. Token KHÔNG nằm ở đây mà trong cookie httpOnly.
+// Display info of the signed-in user. Tokens are NOT stored here but in httpOnly cookies.
 export interface SessionUser {
   id: number;
   username: string;
@@ -30,7 +30,7 @@ export const writeStoredUser = (user: SessionUser) => {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
   } catch {
-    // localStorage có thể bị chặn (chế độ riêng tư); session vẫn hoạt động nhờ cookie
+    // localStorage may be blocked (private mode); the session still works thanks to the cookies
   }
 };
 
@@ -38,6 +38,6 @@ export const clearStoredUser = () => {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
-    // bỏ qua
+    // ignore
   }
 };

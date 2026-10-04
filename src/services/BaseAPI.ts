@@ -4,7 +4,7 @@ import { clearStoredUser } from '@/lib/session';
 import { store } from '@/stores/store';
 import { logout } from '@/stores/reducers/authReducer';
 
-// Gọi qua rewrite cùng origin (/api/v1 → backend) nên cookie httpOnly được gửi kèm tự động
+// Calls go through the same-origin rewrite (/api/v1 → backend), so httpOnly cookies are sent automatically
 const instance = axios.create({
   baseURL: '/api/v1/',
   timeout: 30 * 1000,
@@ -17,7 +17,7 @@ const instance = axios.create({
 
 const normalize = (url: string) => url.replace(/^\/+/, '');
 
-// Các endpoint tự xử lý xác thực, không thử refresh khi gặp 401
+// Endpoints that handle authentication themselves: don't try to refresh on 401
 const NO_REFRESH = /^auth\/(signin|signup|refresh|logout)/;
 
 let refreshing: Promise<boolean> | null = null;
@@ -45,7 +45,7 @@ instance.interceptors.response.use(
 
       if (await refreshSession()) return instance(original);
 
-      // Hết phiên đăng nhập: xoá thông tin hiển thị phía client
+      // Session ended: clear the client-side display info
       clearStoredUser();
       store.dispatch(logout());
     }

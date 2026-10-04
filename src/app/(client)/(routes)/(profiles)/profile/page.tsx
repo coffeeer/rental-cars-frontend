@@ -22,7 +22,7 @@ interface Profile {
   trips: number;
 }
 
-// Render ở server với cookie đăng nhập: trang hiện ngay dữ liệu, không có vòng loading phía client
+// Rendered on the server with the auth cookie: the page shows data immediately, with no client-side loading round
 const getProfile = async () => {
   try {
     return await serverFetch<Profile>('users/profile', { auth: true });

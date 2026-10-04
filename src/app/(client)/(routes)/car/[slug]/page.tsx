@@ -18,7 +18,7 @@ import BookingPanel from './booking-panel';
 import CarGallery from './car-gallery';
 import MobileBookingBar from './mobile-booking-bar';
 
-// ISR: trang được render ở lần truy cập đầu, cache lại và làm mới tối đa mỗi 60 giây
+// ISR: the page is rendered on the first visit, cached, and refreshed at most every 60 seconds
 export const revalidate = 60;
 
 export async function generateStaticParams() {
@@ -71,7 +71,7 @@ const rules = [
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-// cache(): generateMetadata và page dùng chung một lần gọi API trong cùng request
+// cache(): generateMetadata and the page share a single API call within the same request
 const getCar = cache((slug: string) =>
   serverFetchOrNull<CarDetail>(`cars/slug/${encodeURIComponent(slug)}`, {
     revalidate: 60,
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: `/car/${car.slug}` },
-    // Xe chưa được duyệt/tạm ngưng thì không index
+    // Unapproved/suspended cars are not indexed
     robots: car.status === 'UNAVAILABLE' ? { index: false, follow: true } : undefined,
     openGraph: {
       type: 'website',

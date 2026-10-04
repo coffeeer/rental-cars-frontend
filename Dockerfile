@@ -12,13 +12,13 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 # ---------- builder ----------
 FROM deps AS builder
-# NEXT_PUBLIC_* được nhúng vào JS phía trình duyệt lúc build nên phải truyền khi build,
-# đổi giá trị thì phải build lại image.
+# NEXT_PUBLIC_* values are embedded in browser JS at build time, so they must be passed at build,
+# and changing them requires rebuilding the image.
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
 ARG NEXT_PUBLIC_CLOUDINARY_API_KEY
 ARG NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
-# rewrites (/api/v1 -> backend) trong next.config.js được tính lúc build
+# the rewrites (/api/v1 -> backend) in next.config.js are computed at build time
 ARG API_URL=http://backend:8080
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=$NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME \
@@ -28,7 +28,7 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
 COPY . .
 RUN pnpm build
 
-# ---------- runner: output "standalone" của Next, không cần node_modules đầy đủ ----------
+# ---------- runner: Next "standalone" output, no full node_modules needed ----------
 FROM base AS runner
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 COPY --from=builder --chown=node:node /app/.next/standalone ./

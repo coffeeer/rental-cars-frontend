@@ -31,7 +31,7 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
     to: parseISO(query.endDate),
   });
 
-  // Chỉ đổi URL; server sẽ render lại kết quả. Bộ lọc nằm trên URL nên chia sẻ/bookmark được.
+  // Only change the URL; the server re-renders the results. Filters live in the URL so they can be shared/bookmarked.
   const navigate = (next: Partial<SearchQuery>) => {
     startNavigationProgress();
     startTransition(() => {
@@ -101,11 +101,11 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
         </PopoverContent>
       </Popover>
 
-      {/* key theo URL: bộ lọc nhanh đổi thì hộp thoại khởi tạo lại theo giá trị mới */}
+      {/* key by URL: when quick filters change, the dialog re-initializes with the new values */}
       <FilterDialog key={toSearchUrl(query)} query={query} onApply={navigate} isPending={isPending} />
     </div>
 
-      {/* Bộ lọc nhanh: bấm một lần là lọc, không cần mở hộp thoại */}
+      {/* Quick filters: one click filters, no dialog needed */}
       <div
         role="toolbar"
         aria-label="Lọc nhanh"

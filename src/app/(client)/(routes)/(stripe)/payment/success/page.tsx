@@ -22,7 +22,7 @@ interface CheckoutSession {
   orderId: number | null;
 }
 
-// Xác minh phiên thanh toán ở server: backend kiểm tra với Stripe và đánh dấu đơn đã đặt cọc
+// Verify the checkout session on the server: the backend checks with Stripe and marks the order as deposited
 const getSession = async (sessionId?: string) => {
   if (!sessionId) return null;
 
