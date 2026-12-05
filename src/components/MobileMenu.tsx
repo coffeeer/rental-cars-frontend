@@ -100,7 +100,6 @@ const MobileMenu = () => {
 
             <hr className="my-4 w-full border border-solid border-border/50" />
 
-            {/* check login */}
             {isLogged ? (
               <Button
                 variant="ghost"

@@ -116,6 +116,15 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Protected routes also run on prefetches; otherwise static pages' prefetched payloads
+    // would be used on client navigation without the redirect check
+    '/profile/:path*',
+    '/mytrips/:path*',
+    '/resetpw/:path*',
+    '/payment/:path*',
+    '/mycars/:path*',
+    '/myorders/:path*',
+    '/admin/:path*',
     {
       source: '/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|images|icons|.*\\.(?:png|jpg|jpeg|svg|webp|avif|ico)$).*)',
       missing: [

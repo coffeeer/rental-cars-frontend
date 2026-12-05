@@ -62,7 +62,8 @@ const BookingPanel = ({ car, bookedRanges }: BookingPanelProps) => {
 
   const days = countDays(date?.from, date?.to);
   const total = car.pricePerDay * days;
-  const canBook = car.status === 'AVAILABLE' && user?.role !== 'ADMIN';
+  // RENTING only means a current trip: other dates stay bookable (booked dates are blocked by bookedRanges)
+  const canBook = car.status !== 'UNAVAILABLE' && user?.role !== 'ADMIN';
 
   const handleRentCar = () => {
     if (!isLoggedIn) {

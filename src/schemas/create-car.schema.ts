@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 const createCarSchema = z.object({
-  // images: z.array(z.any()),
   images: z.any(),
   licensePlates: z.string(),
   brandId: z.number(),

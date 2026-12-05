@@ -32,7 +32,6 @@ const SearchBox = () => {
     const from = format(date.from, 'yyyy-MM-dd');
     const to = format(date.to, 'yyyy-MM-dd');
 
-    // link to search page
     startNavigationProgress();
     router.push(`/search?startDate=${from}&endDate=${to}`, {
       scroll: false,

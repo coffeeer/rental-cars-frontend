@@ -30,6 +30,14 @@ export const clearSession = () => {
 export const signOut = async () => {
   try {
     await API.post('auth/logout');
+  } catch {
+    // The access token may have expired: refresh and retry so the server can clear the session cookies
+    try {
+      await API.post('auth/refresh');
+      await API.post('auth/logout');
+    } catch {
+      // Server unreachable: still sign out locally; callers always redirect
+    }
   } finally {
     clearSession();
   }

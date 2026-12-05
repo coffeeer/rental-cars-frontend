@@ -36,7 +36,6 @@ export function SignUpFrom() {
 
   async function onSubmit(values: z.infer<typeof signUpSchema>) {
     setIsLoading(true);
-    /// Check if passwords match here and set error if they don't
     if (values.password !== values.confirmPassword) {
       form.setError('confirmPassword', {
         type: 'manual',

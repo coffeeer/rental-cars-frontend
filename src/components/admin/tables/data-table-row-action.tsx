@@ -52,9 +52,11 @@ export function DataTableRowActions<TData>({
             <FileSignature className="h-4 w-4 text-warning" />
           </DropdownMenuShortcut>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild className="cursor-pointer">
-          {onDeleted}
-        </DropdownMenuItem>
+        {onDeleted && (
+          <DropdownMenuItem asChild className="cursor-pointer">
+            {onDeleted}
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

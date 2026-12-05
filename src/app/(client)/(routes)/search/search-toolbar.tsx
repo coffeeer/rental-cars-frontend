@@ -26,10 +26,8 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
   const router = useRouter();
   const isNarrow = useMediaQuery('(max-width: 640px)');
   const [isPending, startTransition] = useTransition();
-  const [date, setDate] = useState<DateRange | undefined>({
-    from: parseISO(query.startDate),
-    to: parseISO(query.endDate),
-  });
+  const urlRange = (): DateRange => ({ from: parseISO(query.startDate), to: parseISO(query.endDate) });
+  const [date, setDate] = useState<DateRange | undefined>(urlRange);
 
   const navigate = (next: Partial<SearchQuery>) => {
     startNavigationProgress();
@@ -58,7 +56,8 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
   return (
     <div className="flex w-full flex-col gap-3" aria-busy={isPending}>
     <div className="flex w-full items-center justify-between gap-3">
-      <Popover>
+      {/* Closing the calendar resets to the URL dates so unapplied dates never linger */}
+      <Popover onOpenChange={(open) => !open && setDate(urlRange())}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"

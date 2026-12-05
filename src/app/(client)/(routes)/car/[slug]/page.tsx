@@ -145,7 +145,7 @@ export default async function CarPage({ params }: PageProps) {
             price: car.pricePerDay,
             priceCurrency: 'VND',
             availability:
-              car.status === 'AVAILABLE'
+              car.status !== 'UNAVAILABLE'
                 ? 'https://schema.org/InStock'
                 : 'https://schema.org/OutOfStock',
             seller: { '@type': 'Organization', name: SITE_NAME },
@@ -418,7 +418,7 @@ export default async function CarPage({ params }: PageProps) {
           </div>
         </aside>
       </div>
-      <MobileBookingBar pricePerDay={car.pricePerDay} available={car.status === 'AVAILABLE'} />
+      <MobileBookingBar pricePerDay={car.pricePerDay} available={car.status !== 'UNAVAILABLE'} />
     </div>
   );
 }

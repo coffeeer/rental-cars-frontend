@@ -60,7 +60,7 @@ type ApiQueryOptions<T> = Omit<UseQueryOptions<T, any, T, QueryKey>, 'queryKey' 
   keepPrevious?: boolean;
 };
 
-/** GET qua API client, cache theo key + params */
+/** GET through the API client, cached by key + params */
 export function useApiQuery<T = any>(
   key: QueryKey,
   path: string,

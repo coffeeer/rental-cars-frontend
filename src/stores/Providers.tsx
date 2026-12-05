@@ -10,7 +10,7 @@ import { readStoredUser, SessionUser, writeStoredUser } from '@/lib/session';
 import { API } from '@/services';
 
 import { setUser } from './reducers/authReducer';
-import { hydrateCart, loadCartItems } from './reducers/cartReducer';
+import { CART_STORAGE_KEY, hydrateCart, loadCartItems } from './reducers/cartReducer';
 import { store } from './store';
 
 const SESSION_CHECK_KEY = 'session-checked-at';
@@ -41,20 +41,30 @@ function Providers({ children }: { children: ReactNode }) {
     store.dispatch(setUser(storedUser));
     store.dispatch(hydrateCart(loadCartItems()));
 
-    if (storedUser && shouldRecheckSession()) {
+    // Also runs without a stored user: the cookie session may still be valid (e.g. localStorage blocked).
+    if (shouldRecheckSession()) {
       API.get('auth/me')
         .then(async ({ data }) => {
-          markSessionChecked();
-          const user: SessionUser = { ...storedUser, ...data };
+          const user: SessionUser = { ...(storedUser ?? {}), ...data };
 
-          if (data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
+          if (storedUser && data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
 
           writeStoredUser(user);
           store.dispatch(setUser(user));
         })
-        .catch(() => {
-        });
+        .catch(() => undefined)
+        .finally(markSessionChecked);
     }
+  }, []);
+
+  // The cart changed in another tab: reload it so this tab doesn't overwrite it
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CART_STORAGE_KEY) store.dispatch(hydrateCart(loadCartItems()));
+    };
+
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   return (

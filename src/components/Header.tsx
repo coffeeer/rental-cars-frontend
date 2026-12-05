@@ -26,14 +26,12 @@ const Header = () => {
 
             <hr className="mx-2 h-6 border-0 border-l border-white/30 md:hidden" />
 
-            {/* login */}
             {!ready ? (
               <div className="h-10 w-[236px] lg:hidden" aria-hidden />
             ) : isLogged ? (
               <div className="flex items-center justify-between gap-3">
                 <RentalCart />
 
-                {/* <Notification /> */}
 
                 <Username compact />
               </div>

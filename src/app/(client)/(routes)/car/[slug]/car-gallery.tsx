@@ -48,7 +48,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
 
   return (
     <>
-      {/* Desktop / tablet */}
       <div className="grid h-[460px] grid-cols-[2fr_1fr] grid-rows-3 gap-3 lg:h-[380px] md:hidden">
         <div className="relative row-span-3 overflow-hidden rounded-2xl bg-muted">
           <button
@@ -105,7 +104,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
 
       </div>
 
-      {/* Mobile: vuốt ngang */}
       <div className="relative -mx-4 hidden md:block">
         <div
           ref={trackRef}

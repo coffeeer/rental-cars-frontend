@@ -192,7 +192,16 @@ export function CreateCarForm({ slug }: { slug: string }) {
   const router = useRouter();
 
   const form = useForm<z.infer<typeof createCarSchema>>({
-    resolver: zodResolver(createCarSchema),
+    // When editing, the address is optional: leaving it empty keeps the current one
+    resolver: zodResolver(
+      isNew
+        ? createCarSchema
+        : (createCarSchema.partial({
+            province_name: true,
+            district_name: true,
+            ward_name: true,
+          }) as unknown as typeof createCarSchema),
+    ),
   });
 
   const uploadImagesToCloud = (files: File[]) =>
@@ -266,6 +275,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
       queryClient.invalidateQueries({ queryKey: queryKeys.myCars });
       queryClient.invalidateQueries({ queryKey: queryKeys.adminCars });
       queryClient.invalidateQueries({ queryKey: queryKeys.adminCarRegistrations });
+      if (!isNew) queryClient.invalidateQueries({ queryKey: queryKeys.car(slug) });
       router.push('/mycars');
     } catch (error: any) {
       const message = Array.isArray(error?.message) ? error.message.join(', ') : error?.message;
@@ -303,8 +313,12 @@ export function CreateCarForm({ slug }: { slug: string }) {
         description: car.description,
         features: car.CarFeature,
         pricePerDay: car.pricePerDay,
+        // reset replaces all values: keep the province set by the effect below
+        province_name: province?.name,
       });
     }
+    // province is only read here; don't reset the form when provinces finish loading
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew, car, form]);
 
   useEffect(() => {
@@ -876,7 +890,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
           </div>
         </div>
 
-        {/* Tinh thanh */}
         <div className="flex flex-col items-start justify-between gap-4">
           <h2 className="text-xl font-bold">Địa chỉ xe</h2>
 

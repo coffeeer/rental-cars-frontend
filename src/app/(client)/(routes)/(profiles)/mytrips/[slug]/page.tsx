@@ -168,26 +168,6 @@ const OrderPage = () => {
                           Hủy đơn hàng
                         </Button>
                       )}
-                      {/* {orderDetail?.orderDetailStatus === 'CONFIRMED' && (
-                          <Button
-                            onClick={() =>
-                              handleUpdateOrder(orderDetail?.id, 'RECEIVED')
-                            }
-                            className="bg-info hover:bg-info/70"
-                          >
-                            Nhận xe
-                          </Button>
-                        )}
-                        {orderDetail?.orderDetailStatus === 'RECEIVED' && (
-                          <Button
-                            onClick={() =>
-                              handleUpdateOrder(orderDetail?.id, 'COMPLETED')
-                            }
-                            className="bg-success hover:bg-success/70"
-                          >
-                            Trả xe
-                          </Button>
-                        )} */}
                       {CONTRACT_STATUSES.includes(orderDetail?.orderDetailStatus) && (
                         <Link
                           href={`/mytrips/${slug}/contract/${orderDetail?.id}`}

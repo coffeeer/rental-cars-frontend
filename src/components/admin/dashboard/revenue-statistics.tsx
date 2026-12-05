@@ -35,10 +35,14 @@ const RevenueStatistics = ({
   fromDay: any;
   toDay: any;
 }) => {
-  const params = {
-    fromDay: new Date(fromDay).toISOString(),
-    toDay: new Date(toDay).toISOString(),
-  };
+  // Dates can be cleared (undefined); don't call toISOString on an Invalid Date
+  const params =
+    fromDay && toDay
+      ? {
+          fromDay: new Date(fromDay).toISOString(),
+          toDay: new Date(toDay).toISOString(),
+        }
+      : undefined;
   const { data: revenue = [] } = useApiQuery<IRevenue[]>(
     [...queryKeys.adminAnalytics, 'revenue'],
     GET_REVENUE_ANALYTICS,

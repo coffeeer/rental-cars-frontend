@@ -31,7 +31,6 @@ export function SignInFrom() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  // const dispatch = useAppDispatch();
   const router = useRouter();
 
   const form = useForm<z.infer<typeof signInSchema>>({
@@ -47,10 +46,18 @@ export function SignInFrom() {
       toast.success('Đăng nhập thành công!!!');
 
       const callbackUrl = searchParams.get('callbackUrl');
-      const safeCallback =
-        callbackUrl?.startsWith('/') && !callbackUrl.startsWith('//')
-          ? callbackUrl
-          : null;
+      let safeCallback: string | null = null;
+      if (callbackUrl?.startsWith('/')) {
+        try {
+          // Browsers treat "/\\evil.com" as "//evil.com", so compare origins after parsing
+          const url = new URL(callbackUrl, window.location.origin);
+          if (url.origin === window.location.origin) {
+            safeCallback = url.pathname + url.search + url.hash;
+          }
+        } catch {
+          safeCallback = null;
+        }
+      }
 
       startNavigationProgress();
       router.replace(

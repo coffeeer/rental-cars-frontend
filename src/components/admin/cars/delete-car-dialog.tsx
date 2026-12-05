@@ -27,7 +27,6 @@ export function DeleteCarDialog({ data }: { data: any }) {
 
     if (res.status === 200) {
       toast.success('Xóa thành công');
-      //   load data
       queryClient.invalidateQueries({ queryKey: queryKeys.adminCars });
       queryClient.invalidateQueries({ queryKey: queryKeys.myCars });
     } else {
