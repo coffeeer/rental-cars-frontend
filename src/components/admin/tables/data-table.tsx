@@ -3,6 +3,8 @@
 import {
   ColumnDef,
   ColumnFiltersState,
+  OnChangeFn,
+  PaginationState,
   flexRender,
   getCoreRowModel,
   getFacetedRowModel,
@@ -14,6 +16,7 @@ import {
   useReactTable,
   VisibilityState,
 } from '@tanstack/react-table';
+import { Inbox } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 
 import { DataTablePagination } from '@/components/admin/tables/data-table-pagination';
@@ -26,6 +29,16 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { cn } from '@/lib/utils';
+
+export interface ServerTableOptions {
+  pageCount: number;
+  pagination: PaginationState;
+  onPaginationChange: OnChangeFn<PaginationState>;
+  columnFilters: ColumnFiltersState;
+  onColumnFiltersChange: OnChangeFn<ColumnFiltersState>;
+  isFetching?: boolean;
+}
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -34,6 +47,7 @@ interface DataTableProps<TData, TValue> {
   filters?: any[];
   initVisibleColumns?: string[];
   statuses?: any[];
+  server?: ServerTableOptions;
 }
 
 export function DataTable<TData, TValue>({
@@ -42,12 +56,15 @@ export function DataTable<TData, TValue>({
   search,
   filters,
   initVisibleColumns = [],
+  server,
 }: DataTableProps<TData, TValue>) {
   const [rowSelection, setRowSelection] = useState({});
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [localColumnFilters, setLocalColumnFilters] = useState<ColumnFiltersState>([]);
   const [sorting, setSorting] = useState<SortingState>([]);
+  const columnFilters = server?.columnFilters ?? localColumnFilters;
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table doesn't support React Compiler yet
   const table = useReactTable({
     data,
     columns,
@@ -64,11 +81,18 @@ export function DataTable<TData, TValue>({
       },
       rowSelection,
       columnFilters,
+      ...(server && { pagination: server.pagination }),
     },
     enableRowSelection: true,
     onRowSelectionChange: setRowSelection,
     onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
+    onColumnFiltersChange: server?.onColumnFiltersChange ?? setLocalColumnFilters,
+    ...(server && {
+      manualPagination: true,
+      manualFiltering: true,
+      pageCount: Math.max(server.pageCount, 1),
+      onPaginationChange: server.onPaginationChange,
+    }),
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
@@ -87,7 +111,7 @@ export function DataTable<TData, TValue>({
         table.getColumn(columnId)?.toggleVisibility(true);
       });
     }
-  }, [initVisibleColumns]);
+  }, [initVisibleColumns, table]);
 
   return (
     <div className="space-y-4">
@@ -98,7 +122,13 @@ export function DataTable<TData, TValue>({
         initVisibleColumns={initVisibleColumns}
       />
 
-      <div className="rounded-md border">
+      <div
+        className={cn(
+          'overflow-hidden rounded-xl border border-border transition-opacity',
+          server?.isFetching && 'opacity-60',
+        )}
+        aria-busy={server?.isFetching || undefined}
+      >
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -137,11 +167,11 @@ export function DataTable<TData, TValue>({
               ))
             ) : (
               <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="h-24 text-center"
-                >
-                  Không có dữ liệu.
+                <TableCell colSpan={columns.length} className="h-40 text-center">
+                  <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                    <Inbox className="h-8 w-8" />
+                    <span className="text-sm">Không có dữ liệu.</span>
+                  </div>
                 </TableCell>
               </TableRow>
             )}

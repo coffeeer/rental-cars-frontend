@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { paymentStatus } from '@/app/(client)/(routes)/(profiles)/myorders/common/data';
@@ -59,9 +59,6 @@ const PaymentStatusCombobox = ({
     }
   };
 
-  useEffect(() => {
-    setValue(value);
-  }, []);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -87,7 +84,6 @@ const PaymentStatusCombobox = ({
             ? status.find((statusItem: any) => statusItem.key === value.key)
                 ?.value
             : ''}
-          {/* <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">

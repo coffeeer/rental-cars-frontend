@@ -6,7 +6,6 @@ import { paymentStatus } from '@/app/(client)/(routes)/(profiles)/myorders/commo
 import { orderStatus } from '@/app/(client)/(routes)/(profiles)/mytrips/data';
 import { DataTableColumnHeader } from '@/components/admin/tables/data-table-column-header';
 import { DataTableRowActions } from '@/components/admin/tables/data-table-row-action';
-import { DeleteDialog } from '@/components/admin/users/delete-dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn, formatDateToDMY, formatNumberToCurrency } from '@/lib/utils';
 
@@ -88,7 +87,7 @@ export const columns: ColumnDef<any>[] = [
         <div className="flex items-center justify-center">
           <span
             className={cn(
-              'rounded-full px-4 py-1 text-white',
+              'whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold text-white',
               statusItem.key === 'PENDING'
                 ? 'bg-warning/60'
                 : statusItem.key === 'CONFIRMED'
@@ -127,7 +126,7 @@ export const columns: ColumnDef<any>[] = [
         <div className="flex items-center justify-center">
           <span
             className={cn(
-              'rounded-full px-4 py-1 text-white',
+              'whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold text-white',
               statusItem.key === 'PENDING'
                 ? 'bg-warning/60'
                 : statusItem.key === 'DEPOSIT'
@@ -163,10 +162,8 @@ export const columns: ColumnDef<any>[] = [
   {
     id: 'actions',
     cell: ({ row }) => (
-      <DataTableRowActions
-        row={row}
-        onDeleted={<DeleteDialog data={row.original} />}
-      />
+      // No delete action: there is no API to delete orders
+      <DataTableRowActions row={row} />
     ),
   },
 ];

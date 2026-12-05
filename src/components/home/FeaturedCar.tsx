@@ -1,50 +1,67 @@
-'use client';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import React from 'react';
 
-import React, { useEffect, useState } from 'react';
-import { toast } from 'sonner';
-
-import { GET_NEWEST_CARS } from '@/lib/api-constants';
-import { API } from '@/services';
+import { serverFetch } from '@/lib/server-api';
+import type { CarSummary } from '@/types/car';
 
 import CarCard from '../CarCard';
+import CarCardSkeleton from '../CarCardSkeleton';
+import Reveal from '../reveal';
+import SectionHeading from './SectionHeading';
 
-const FeaturedCar = () => {
-  const [newestCar, setNewestCar] = useState([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+const Heading = () => (
+  <div className="mb-8 flex items-end justify-between gap-4">
+    <SectionHeading title="Xe dành cho bạn" description="Những chiếc xe mới đăng, sẵn sàng nhận lịch thuê." />
+    <Link
+      href="/search"
+      className="group flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary"
+    >
+      Xem tất cả xe
+      <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
+    </Link>
+  </div>
+);
 
-  const getNewestCar = async () => {
-    setIsLoading(true);
-    try {
-      const response = await API.get(GET_NEWEST_CARS);
-      setNewestCar(response.data);
-      setIsLoading(false);
-    } catch (error: any) {
-      toast.error(error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+const LIST_CLASS =
+  'grid grid-cols-4 gap-6 xl:grid-cols-3 md:grid-cols-2 sm:-mx-4 sm:flex sm:snap-x sm:snap-mandatory sm:gap-4 sm:overflow-x-auto sm:scroll-px-4 sm:px-4 sm:pb-3 [scrollbar-width:none]';
+const ITEM_CLASS = 'col-span-1 sm:w-[80%] sm:shrink-0 sm:snap-start';
 
-  useEffect((): void => {
-    getNewestCar();
-  }, []);
+export const FeaturedCarSkeleton = () => (
+  <section className="mt-20 w-full">
+    <Heading />
+    <div className={LIST_CLASS}>
+      {Array.from({ length: 8 }).map((_, index) => (
+        <div className={ITEM_CLASS} key={index}>
+          <CarCardSkeleton />
+        </div>
+      ))}
+    </div>
+  </section>
+);
+
+const FeaturedCar = async () => {
+  const newestCars = await serverFetch<CarSummary[]>('cars/newest/cars', {
+    revalidate: 60,
+    tags: ['cars'],
+  }).catch(() => [] as CarSummary[]);
 
   return (
-    <section className="mt-32 flex w-full justify-center">
-      <div className="text-center">
-        <h2 className="mb-6 text-4xl font-bold">Xe dành cho bạn</h2>
+    <section className="mt-20 w-full">
+      <Heading />
 
-        <div className="grid grid-cols-4 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {newestCar && (
-            <>
-              {newestCar.map((car: any, index) => (
-                <div className="col-span-1" key={index}>
-                  <CarCard {...car} />
-                </div>
-              ))}
-            </>
-          )}
-        </div>
+      <div className={LIST_CLASS}>
+        {newestCars.length === 0 && (
+          <p className="col-span-full rounded-2xl border border-dashed border-border px-6 py-12 text-center text-sm text-muted-foreground">
+            Chưa có xe nào để hiển thị. Vui lòng quay lại sau.
+          </p>
+        )}
+
+        {newestCars.map((car, index) => (
+          <Reveal className={ITEM_CLASS} key={car.slug} delay={(index % 4) * 80}>
+            <CarCard {...car} priority={index === 0} />
+          </Reveal>
+        ))}
       </div>
     </section>
   );

@@ -8,21 +8,14 @@ module.exports = {
     './src/**/*.{ts,tsx}',
   ],
   theme: {
+    // max-width breakpoints (desktop-first). Must be declared from largest to smallest
+    // so smaller breakpoints override larger ones on narrow screens.
     screens: {
-      sm: { max: '640px' },
-      // => @media (max-width: 640px) { ... }
-
-      md: { max: '768px' },
-      // => @media (max-width: 768px) { ... }
-
-      lg: { max: '1024px' },
-      // => @media (max-width: 1024px) { ... }
-
-      xl: { max: '1280px' },
-      // => @media (max-width: 1280px) { ... }
-
       '2xl': { max: '1536px' },
-      // => @media (max-width: 1536px) { ... }
+      xl: { max: '1280px' },
+      lg: { max: '1024px' },
+      md: { max: '768px' },
+      sm: { max: '640px' },
     },
     container: {
       center: true,
@@ -32,11 +25,14 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+      },
       colors: {
-        info: '#3b82f6',
-        success: '#22c55e',
-        error: '#ef4444',
-        warning: '#eab308',
+        info: 'hsl(var(--info) / <alpha-value>)',
+        success: 'hsl(var(--success) / <alpha-value>)',
+        error: 'hsl(var(--destructive) / <alpha-value>)',
+        warning: 'hsl(var(--warning) / <alpha-value>)',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -87,6 +83,8 @@ module.exports = {
         },
       },
       animation: {
+        'fade-up': 'fadeUp 0.6s ease-out both',
+        'fade-in': 'fadeIn 0.6s ease-out both',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },

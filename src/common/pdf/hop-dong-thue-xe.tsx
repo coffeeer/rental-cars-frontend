@@ -1,57 +1,40 @@
 'use client';
 
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
 import { CheckSquare, Square } from 'lucide-react';
-import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { GET_ORDER_DETAIL_BY_ID } from '@/lib/api-constants';
 import { formatCurrency, formatDateToDMY, numberToText } from '@/lib/utils';
-import { API } from '@/services';
+import { queryKeys, useApiQuery } from '@/lib/query';
 import { ColorEnum } from '@/types/enums';
 import BackButton from '@/components/back-button';
 
-const HopDongThueXe = () => {
-  const pdfRef = useRef<any>();
-  const [orderDetail, setOrderDetail] = useState<any>({});
+const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
+  const pdfRef = useRef<HTMLDivElement>(null);
+  const { data: orderDetail = {} } = useApiQuery<any>(
+    queryKeys.orderDetail(orderDetailId),
+    `${GET_ORDER_DETAIL_BY_ID}/${orderDetailId}`,
+  );
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
 
-  const pathname = usePathname();
-
-  const getOrderDetailById = async () => {
-    try {
-      const res = await API.get(
-        GET_ORDER_DETAIL_BY_ID + `/${pathname.split('/')[2]}`,
-      );
-
-      if (res.status === 200) {
-        setOrderDetail(res.data);
-      }
-
-      return;
-    } catch (error: any) {
-      toast.error(error.message);
-    }
-  };
-
-  useEffect(() => {
-    getOrderDetailById();
-  }, []);
-
-  const handleDownloadPDF = () => {
-    setIsDownloading(true);
-    const pdf = new jsPDF('p', 'mm', 'a4', true);
+  const handleDownloadPDF = async () => {
     const pdfContainer = pdfRef.current;
+    if (!pdfContainer) return;
+
+    setIsDownloading(true);
+
+    const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+      import('html2canvas'),
+      import('jspdf'),
+    ]);
+    const pdf = new jsPDF('p', 'mm', 'a4', true);
 
     const options = {
       scale: 2, // Increase scale for better resolution
       useCORS: true, // Enable cross-origin resource sharing
     };
 
-    // Calculate A4 dimensions
     const a4Width = 210;
     const a4Height = 297;
 
@@ -120,7 +103,7 @@ const HopDongThueXe = () => {
             </p>
           </div>
 
-          {/* Ben A */}
+          {/* Party A */}
           <div className="my-6">
             <h2 className="text-[17px] font-bold uppercase">
               BÊN A (CHO THUÊ XE):
@@ -160,7 +143,7 @@ const HopDongThueXe = () => {
             </div>
           </div>
 
-          {/* Ben B */}
+          {/* Party B */}
           <div className="my-6">
             <h2 className="text-[17px] font-bold uppercase">
               BÊN B (THUÊ XE):
@@ -210,9 +193,9 @@ const HopDongThueXe = () => {
             các điều khoản sau:
           </p>
 
-          {/* Dieu khoan */}
+          {/* Terms */}
           <div className="my-6 flex flex-col items-start justify-between gap-6">
-            {/* Dieu 1 */}
+            {/* Article 1 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU I: NỘI DUNG HỢP ĐỒNG
@@ -436,7 +419,7 @@ const HopDongThueXe = () => {
               </div>
             </div>
 
-            {/* Dieu 2 */}
+            {/* Article 2 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU II: QUYỀN VÀ NGHĨA VỤ CỦA BÊN A
@@ -496,7 +479,7 @@ const HopDongThueXe = () => {
               </div>
             </div>
 
-            {/* Dieu 3 */}
+            {/* Article 3 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU III: QUYỀN VÀ NGHĨA VỤ CỦA BÊN B
@@ -618,7 +601,7 @@ const HopDongThueXe = () => {
               </div>
             </div>
 
-            {/* Dieu 4 */}
+            {/* Article 4 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU IV: CHÍNH SÁCH BẢO HIỂM THEO CHUYẾN ĐI
@@ -699,7 +682,7 @@ const HopDongThueXe = () => {
               </div>
             </div>
 
-            {/* Dieu 5 */}
+            {/* Article 5 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU V: ĐIỀU KHOẢN CHUNG
@@ -739,7 +722,7 @@ const HopDongThueXe = () => {
             </div>
           </div>
 
-          {/* Ky ten */}
+          {/* Signatures */}
           <div className="flex items-center justify-around gap-3">
             <div className="inline">
               <strong>ĐẠI DIỆN BÊN A</strong> (Chủ xe)

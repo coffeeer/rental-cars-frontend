@@ -5,7 +5,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// format date to dd/mm/yyyy format (e.g. 01/01/2021)
 export const formatDateToDMY = (date: Date) => {
   return new Date(date).toLocaleDateString('vi-VN', {
     day: '2-digit',

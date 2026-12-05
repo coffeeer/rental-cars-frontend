@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff } from 'lucide-react';
+import { startNavigationProgress } from '@/components/navigation-progress';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -35,7 +36,6 @@ export function SignUpFrom() {
 
   async function onSubmit(values: z.infer<typeof signUpSchema>) {
     setIsLoading(true);
-    /// Check if passwords match here and set error if they don't
     if (values.password !== values.confirmPassword) {
       form.setError('confirmPassword', {
         type: 'manual',
@@ -53,11 +53,12 @@ export function SignUpFrom() {
         if (data) {
           setIsLoading(false);
           toast.success('Đăng ký thành công!!!');
+          startNavigationProgress();
           router.push('/signin');
         }
 
         setIsLoading(false);
-      } catch (error) {
+      } catch {
         setIsLoading(false);
         toast.error('Đăng ký thất bại!!!');
       } finally {
@@ -116,19 +117,23 @@ export function SignUpFrom() {
                     className="pr-9"
                   />
                   {showPassword ? (
-                    <a
+                    <button
+                      type="button"
+                      aria-label="Hiện hoặc ẩn mật khẩu"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-2 cursor-pointer"
+                      className="absolute right-2 text-muted-foreground hover:text-foreground"
                     >
                       <Eye size={18} />
-                    </a>
+                    </button>
                   ) : (
-                    <a
+                    <button
+                      type="button"
+                      aria-label="Hiện hoặc ẩn mật khẩu"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-2 cursor-pointer"
+                      className="absolute right-2 text-muted-foreground hover:text-foreground"
                     >
                       <EyeOff size={18} />
-                    </a>
+                    </button>
                   )}
                 </div>
               </FormControl>
@@ -155,23 +160,27 @@ export function SignUpFrom() {
                     className="pr-9"
                   />
                   {showConfirmPassword ? (
-                    <a
+                    <button
+                      type="button"
+                      aria-label="Hiện hoặc ẩn mật khẩu"
                       onClick={() =>
                         setShowConfirmPassword(!showConfirmPassword)
                       }
-                      className="absolute right-2 cursor-pointer"
+                      className="absolute right-2 text-muted-foreground hover:text-foreground"
                     >
                       <Eye size={18} />
-                    </a>
+                    </button>
                   ) : (
-                    <a
+                    <button
+                      type="button"
+                      aria-label="Hiện hoặc ẩn mật khẩu"
                       onClick={() =>
                         setShowConfirmPassword(!showConfirmPassword)
                       }
-                      className="absolute right-2 cursor-pointer"
+                      className="absolute right-2 text-muted-foreground hover:text-foreground"
                     >
                       <EyeOff size={18} />
-                    </a>
+                    </button>
                   )}
                 </div>
               </FormControl>

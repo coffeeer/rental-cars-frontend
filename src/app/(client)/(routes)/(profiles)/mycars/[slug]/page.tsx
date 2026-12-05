@@ -2,11 +2,13 @@
 
 import { ChevronLeftIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { use } from 'react';
 
 import { CreateCarForm } from '@/components/forms/create-car-form';
 import { Button } from '@/components/ui/button';
 
-export default function AddCarPage({ params }: { params: { slug: string } }) {
+export default function AddCarPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
   const router = useRouter();
 
   return (
@@ -24,8 +26,8 @@ export default function AddCarPage({ params }: { params: { slug: string } }) {
       </div>
 
       <div className="flex items-center justify-center">
-        <div className="w-4/5">
-          <CreateCarForm slug={params?.slug} />
+        <div className="w-full max-w-3xl">
+          <CreateCarForm slug={slug} />
         </div>
       </div>
     </div>

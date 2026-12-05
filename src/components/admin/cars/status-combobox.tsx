@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import UpdateStatusAlertDialog from '@/components/admin/cars/update-status-alert-dialog';
 import { Button } from '@/components/ui/button';
@@ -22,14 +22,7 @@ const StatusCombobox = ({
   carId: number;
 }) => {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<{
-    key: string;
-    value: string;
-  }>(statusInit);
-
-  useEffect(() => {
-    setValue(value);
-  }, []);
+  const value: { key: string; value: string } = statusInit;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -53,7 +46,6 @@ const StatusCombobox = ({
             ? status.find((statusItem: any) => statusItem.key === value.key)
                 ?.value
             : ''}
-          {/* <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
