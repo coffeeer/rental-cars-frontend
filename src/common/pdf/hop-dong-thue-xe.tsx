@@ -26,7 +26,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
 
     setIsDownloading(true);
 
-    // Hai thư viện này nặng (~400KB) nên chỉ tải khi người dùng thực sự bấm tải hợp đồng
+    // These libraries are heavy (~400KB): load them only when the contract is downloaded
     const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
       import('html2canvas'),
       import('jspdf'),
@@ -38,7 +38,6 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
       useCORS: true, // Enable cross-origin resource sharing
     };
 
-    // Calculate A4 dimensions
     const a4Width = 210;
     const a4Height = 297;
 
@@ -107,7 +106,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
             </p>
           </div>
 
-          {/* Ben A */}
+          {/* Party A */}
           <div className="my-6">
             <h2 className="text-[17px] font-bold uppercase">
               BÊN A (CHO THUÊ XE):
@@ -147,7 +146,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
             </div>
           </div>
 
-          {/* Ben B */}
+          {/* Party B */}
           <div className="my-6">
             <h2 className="text-[17px] font-bold uppercase">
               BÊN B (THUÊ XE):
@@ -197,9 +196,9 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
             các điều khoản sau:
           </p>
 
-          {/* Dieu khoan */}
+          {/* Terms */}
           <div className="my-6 flex flex-col items-start justify-between gap-6">
-            {/* Dieu 1 */}
+            {/* Article 1 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU I: NỘI DUNG HỢP ĐỒNG
@@ -423,7 +422,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
               </div>
             </div>
 
-            {/* Dieu 2 */}
+            {/* Article 2 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU II: QUYỀN VÀ NGHĨA VỤ CỦA BÊN A
@@ -483,7 +482,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
               </div>
             </div>
 
-            {/* Dieu 3 */}
+            {/* Article 3 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU III: QUYỀN VÀ NGHĨA VỤ CỦA BÊN B
@@ -605,7 +604,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
               </div>
             </div>
 
-            {/* Dieu 4 */}
+            {/* Article 4 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU IV: CHÍNH SÁCH BẢO HIỂM THEO CHUYẾN ĐI
@@ -686,7 +685,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
               </div>
             </div>
 
-            {/* Dieu 5 */}
+            {/* Article 5 */}
             <div className="">
               <h2 className="text-[17px] font-bold uppercase">
                 ĐIỀU V: ĐIỀU KHOẢN CHUNG
@@ -726,7 +725,7 @@ const HopDongThueXe = ({ orderDetailId }: { orderDetailId: string }) => {
             </div>
           </div>
 
-          {/* Ky ten */}
+          {/* Signatures */}
           <div className="flex items-center justify-around gap-3">
             <div className="inline">
               <strong>ĐẠI DIỆN BÊN A</strong> (Chủ xe)

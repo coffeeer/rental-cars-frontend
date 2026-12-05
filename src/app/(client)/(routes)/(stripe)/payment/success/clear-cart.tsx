@@ -5,11 +5,10 @@ import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/stores/hooks';
 import { clearCart } from '@/stores/reducers/cartReducer';
 
-// Đơn đã được tạo và thanh toán ở server, chỉ cần dọn giỏ hàng phía client
 export default function ClearCartOnMount() {
   const dispatch = useAppDispatch();
-  // Effect của component con chạy trước Providers nạp giỏ từ localStorage: chờ nạp xong mới xoá,
-  // nếu không giỏ hàng cũ sẽ bị nạp lại đè lên
+  // Child effects run before Providers loads the cart from localStorage: wait for it,
+  // otherwise the old cart would be loaded back over the cleared one
   const hydrated = useAppSelector((state) => state.cart.hydrated);
 
   useEffect(() => {

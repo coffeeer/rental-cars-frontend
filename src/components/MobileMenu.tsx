@@ -33,7 +33,7 @@ const MobileMenu = () => {
     setIsOpen(!isOpen);
   };
 
-  // Đóng menu khi màn hình đủ rộng để hiện menu desktop
+  // Close the menu once the screen is wide enough for the desktop menu
   useEffect(() => {
     if (!isOpen) return;
 
@@ -101,7 +101,6 @@ const MobileMenu = () => {
 
             <hr className="my-4 w-full border border-solid border-border/50" />
 
-            {/* check login */}
             {isLogged ? (
               <Button
                 variant="ghost"

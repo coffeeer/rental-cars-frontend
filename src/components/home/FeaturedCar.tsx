@@ -23,7 +23,7 @@ const Heading = () => (
   </div>
 );
 
-// Desktop: lưới; mobile (≤640px): hàng vuốt ngang có snap để không phải cuộn qua 8 thẻ cao
+// Desktop: grid; mobile (≤640px): horizontal snap scroller instead of 8 tall cards
 const LIST_CLASS =
   'grid grid-cols-4 gap-6 xl:grid-cols-3 md:grid-cols-2 sm:-mx-4 sm:flex sm:snap-x sm:snap-mandatory sm:gap-4 sm:overflow-x-auto sm:scroll-px-4 sm:px-4 sm:pb-3 [scrollbar-width:none]';
 const ITEM_CLASS = 'col-span-1 sm:w-[80%] sm:shrink-0 sm:snap-start';
@@ -41,7 +41,7 @@ export const FeaturedCarSkeleton = () => (
   </section>
 );
 
-// Render ở server (ISR 60 giây): HTML có sẵn danh sách xe cho cả người dùng lẫn bot tìm kiếm
+// Server-rendered (ISR 60s) so users and crawlers get the car list in the HTML
 const FeaturedCar = async () => {
   const newestCars = await serverFetch<CarSummary[]>('cars/newest/cars', {
     revalidate: 60,

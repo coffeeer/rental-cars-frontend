@@ -46,7 +46,7 @@ const BookingPanel = ({ car, bookedRanges }: BookingPanelProps) => {
   const { isLoggedIn, user } = useCurrentUser();
   const isInCart = useAppSelector(selectIsInCart(car.id));
 
-  // Ngày mặc định phụ thuộc múi giờ nên chỉ tính ở trình duyệt (server chạy UTC, người dùng UTC+7)
+  // Default dates depend on the timezone, so compute them in the browser (server is UTC, users UTC+7)
   const today = useClientToday();
   const [picked, setDate] = useState<DateRange | undefined>();
   const date: DateRange | undefined =
@@ -63,7 +63,7 @@ const BookingPanel = ({ car, bookedRanges }: BookingPanelProps) => {
 
   const days = countDays(date?.from, date?.to);
   const total = car.pricePerDay * days;
-  // RENTING chỉ là xe đang có chuyến hiện tại: vẫn đặt được ngày khác (ngày đã đặt bị khoá bằng bookedRanges)
+  // RENTING only means a current trip: other dates stay bookable (booked dates are blocked by bookedRanges)
   const canBook = car.status !== 'UNAVAILABLE' && user?.role !== 'ADMIN';
 
   const handleRentCar = () => {

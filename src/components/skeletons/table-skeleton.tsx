@@ -1,6 +1,5 @@
 import { Skeleton } from '@/components/ui/skeleton';
 
-/** Khung chờ cho bảng dữ liệu: thanh công cụ, các hàng và phân trang. */
 const TableSkeleton = () => {
   return (
     <div className="space-y-4" aria-hidden="true">

@@ -27,7 +27,7 @@ import { cn, formatCurrency } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { queryKeys, useApiQuery } from '@/lib/query';
 
-// recharts khá nặng: tách thành chunk riêng, chỉ tải trên trang dashboard
+// recharts is heavy: split into its own chunk, loaded only on the dashboard
 const ChartSkeleton = () => <Skeleton className="h-[300px] w-full" />;
 const RevenueStatistics = dynamic(
   () => import('@/components/admin/dashboard/revenue-statistics'),
@@ -43,10 +43,9 @@ const DashboardPage = () => {
     new Date(new Date().getFullYear(), 0, 1),
   );
   const [toDay, setToDay] = useState<Date | undefined>(new Date());
-  // Mốc "hôm nay" cố định cho cả vòng đời trang, không gọi Date.now() mỗi lần render
+  // Fixed "today" for the page lifetime instead of Date.now() on every render
   const [today] = useState(() => new Date());
 
-  // Hai truy vấn chạy song song, cache lại nên quay lại dashboard sẽ hiện ngay
   const { data: analytics } = useApiQuery<any>([...queryKeys.adminAnalytics, 'cards'], GET_ANALYTICS);
   const { data: carIsRenting } = useApiQuery<any[]>([...queryKeys.adminAnalytics, 'renting'], GET_ALL_CAR_IS_RENTING);
 

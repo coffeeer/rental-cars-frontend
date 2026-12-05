@@ -63,7 +63,6 @@ const ReviewDialog = ({
           <DialogDescription>Đánh giá cho chuyến đi của bạn</DialogDescription>
         </DialogHeader>
 
-        {/* content */}
         <div className="">
           <ReviewForm
             orderDetailId={orderDetailId}

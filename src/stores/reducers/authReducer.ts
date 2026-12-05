@@ -5,7 +5,7 @@ import type { RootState } from '@/stores/store';
 
 interface AuthState {
   user: SessionUser | null;
-  // true khi đã đọc xong session ở client (tránh nháy giao diện "chưa đăng nhập")
+  // true once the client has read the session (avoids a logged-out flash)
   ready: boolean;
 }
 

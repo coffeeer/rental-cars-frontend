@@ -19,7 +19,7 @@ export const apiErrorMessage = (error: any) =>
 
 export const makeQueryClient = () =>
   new QueryClient({
-    // Báo lỗi tập trung một chỗ thay vì try/catch + toast ở từng trang
+    // Report errors in one place instead of try/catch + toast on every page
     queryCache: new QueryCache({
       onError: (error: any) => {
         if (error?.statusCode !== 401) toast.error(apiErrorMessage(error));
@@ -30,7 +30,7 @@ export const makeQueryClient = () =>
     }),
     defaultOptions: {
       queries: {
-        // Quay lại trang vừa xem thì hiện ngay dữ liệu đã cache, đồng thời làm mới ngầm
+        // Returning to a page shows cached data immediately and refetches in the background
         staleTime: 30 * 1000,
         gcTime: 5 * 60 * 1000,
         retry: (failureCount, error: any) =>
@@ -40,7 +40,7 @@ export const makeQueryClient = () =>
     },
   });
 
-/** Khoá cache theo nhóm dữ liệu: invalidate cả nhóm sau khi thay đổi */
+/** Cache keys grouped by data area: invalidate a whole group after a change */
 export const queryKeys = {
   adminUsers: ['admin', 'users'] as const,
   adminCars: ['admin', 'cars'] as const,
@@ -63,7 +63,7 @@ type ApiQueryOptions<T> = Omit<UseQueryOptions<T, any, T, QueryKey>, 'queryKey' 
   keepPrevious?: boolean;
 };
 
-/** GET qua API client, cache theo key + params */
+/** GET through the API client, cached by key + params */
 export function useApiQuery<T = any>(
   key: QueryKey,
   path: string,

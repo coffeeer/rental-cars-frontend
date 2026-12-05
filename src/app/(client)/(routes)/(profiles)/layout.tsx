@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 
 import Sidebar from '@/components/profile/Sidebar';
 
-// Trang cá nhân không cần (và không nên) xuất hiện trên công cụ tìm kiếm
+// Personal pages should not appear in search engines
 export const metadata: Metadata = {
   title: 'Tài khoản',
   robots: { index: false, follow: false },

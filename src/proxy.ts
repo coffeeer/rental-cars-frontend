@@ -10,9 +10,9 @@ const API_URL =
 const ACCESS_COOKIE = 'access_token';
 const REFRESH_COOKIE = 'refresh_token';
 
-// Cần đăng nhập
+// Require login
 const PROTECTED_PREFIXES = ['/profile', '/mytrips', '/resetpw', '/payment', '/mycars', '/myorders', '/admin'];
-// Chỉ chủ xe (hoặc admin) mới vào được
+// Car owners (or admins) only
 const OWNER_PREFIXES = ['/mycars', '/myorders'];
 const AUTH_PAGES = ['/signin', '/signup'];
 
@@ -24,7 +24,7 @@ interface Session {
   exp: number;
 }
 
-// Chỉ giải mã payload để điều hướng giao diện; quyền thật luôn được backend kiểm tra bằng chữ ký JWT
+// Decode the payload for routing only; the backend always verifies the JWT signature
 const readSession = (token?: string): Session | null => {
   if (!token) return null;
 
@@ -70,8 +70,8 @@ export async function proxy(request: NextRequest) {
   let setCookies: string[] = [];
   const requestHeaders = new Headers(request.headers);
 
-  // Access token hết hạn nhưng còn refresh token: làm mới ngay tại đây để trang render phía server
-  // (và các request API sau đó) đều dùng token mới, người dùng không bị đá ra trang đăng nhập.
+  // Access token expired but a refresh token exists: refresh here so the server render
+  // (and later API calls) use the new token instead of bouncing to sign-in.
   if (!session && request.cookies.has(REFRESH_COOKIE)) {
     const refreshed = await refreshTokens(request);
     setCookies = refreshed.setCookies;
@@ -114,7 +114,7 @@ export async function proxy(request: NextRequest) {
     response = NextResponse.next({ request: { headers: requestHeaders } });
   }
 
-  // Chuyển tiếp cookie mới (hoặc lệnh xoá cookie khi refresh thất bại) về trình duyệt
+  // Forward the new cookies (or deletions when the refresh failed) to the browser
   setCookies.forEach((cookie) => response.headers.append('set-cookie', cookie));
 
   return response;
@@ -122,8 +122,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Trang cần đăng nhập/phân quyền: chạy cả với request prefetch, nếu không payload prefetch của
-    // các trang tĩnh sẽ được dùng khi điều hướng phía client mà không qua bước chuyển hướng
+    // Protected routes also run on prefetches; otherwise static pages' prefetched payloads
+    // would be used on client navigation without the redirect check
     '/profile/:path*',
     '/mytrips/:path*',
     '/resetpw/:path*',

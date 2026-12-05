@@ -4,15 +4,14 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 /**
- * Thanh tiến trình mảnh ở đầu trang khi chuyển trang: bắt đầu ngay lúc bấm link nội bộ,
- * chạy hết khi URL đã đổi. Cho người dùng phản hồi tức thì kể cả khi trang mới cần tải dữ liệu.
+ * Thin top progress bar: starts when an internal link is clicked and completes once the URL changes.
  */
 export default function NavigationProgress() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentUrl = `${pathname}?${searchParams.toString()}`;
 
-  // URL tại thời điểm bấm link. Còn bằng URL hiện tại = đang tải; khác = đã chuyển xong
+  // URL at click time: still equal to the current URL = loading; different = done
   const [startedFrom, setStartedFrom] = useState<string | null>(null);
   const loading = startedFrom === currentUrl;
   const done = startedFrom !== null && !loading;
@@ -33,7 +32,7 @@ export default function NavigationProgress() {
       if (sameOrigin && !samePage) {
         const from = `${window.location.pathname}?${window.location.search.replace(/^\?/, '')}`;
         setStartedFrom(from);
-        // Điều hướng bị huỷ/chuyển về chính trang này thì không để thanh treo mãi
+        // Navigation cancelled or to the same page: don't leave the bar hanging
         setTimeout(() => setStartedFrom((current) => (current === from ? null : current)), 10_000);
       }
     };
@@ -48,7 +47,7 @@ export default function NavigationProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] overflow-hidden"
       style={{
         opacity: loading ? 1 : 0,
-        // Khi xong: chạy hết thanh rồi mới mờ dần
+        // Done: fill the bar, then fade out
         transition: done ? 'opacity 300ms ease 200ms' : 'opacity 150ms',
       }}
       onTransitionEnd={(event) => {

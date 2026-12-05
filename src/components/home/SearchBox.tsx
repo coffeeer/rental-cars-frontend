@@ -18,7 +18,7 @@ const SearchBox = () => {
   const isNarrow = useMediaQuery('(max-width: 640px)');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
-  // Trang chủ là HTML tĩnh (ISR) nên "ngày mai" chỉ được tính ở trình duyệt
+  // The home page is static (ISR), so "tomorrow" is computed in the browser
   const today = useClientToday();
   const [picked, setDate] = useState<DateRange | undefined>();
   const date: DateRange | undefined =
@@ -32,7 +32,6 @@ const SearchBox = () => {
     const from = format(date.from, 'yyyy-MM-dd');
     const to = format(date.to, 'yyyy-MM-dd');
 
-    // link to search page
     router.push(`/search?startDate=${from}&endDate=${to}`, {
       scroll: false,
     });

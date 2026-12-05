@@ -25,7 +25,7 @@ const sidebar: { title: string; href: string }[] = [
   },
 ];
 
-// Phần duy nhất cần chạy ở client: biết đường dẫn hiện tại để đánh dấu mục đang xem
+// Client-only part: needs the current path to highlight the active item
 export default function InstructionNav() {
   const pathname = usePathname();
 

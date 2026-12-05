@@ -4,11 +4,11 @@ import { useEffect } from 'react';
 
 import { API } from '@/services';
 
-// Huỷ phiên Stripe + đơn chờ thanh toán ngay, không đợi phiên tự hết hạn
+// Cancel the Stripe session and pending order now instead of waiting for expiry
 export default function CancelCheckout({ sessionId }: { sessionId: string }) {
   useEffect(() => {
     API.post(`stripe/session/${encodeURIComponent(sessionId)}/cancel`).catch(() => {
-      // Phiên sẽ tự hết hạn và webhook sẽ huỷ đơn
+      // The session will expire and the webhook will cancel the order
     });
   }, [sessionId]);
 

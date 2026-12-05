@@ -83,11 +83,10 @@ export function CreateUserForm({ slug }: { slug: string }) {
   const { data: user } = useApiQuery<any>(queryKeys.user(slug), `${GET_USER_BY_ID}/${Number(slug)}`, undefined, {
     enabled: !isNew,
   });
-  // Ảnh vừa chọn (xem trước) hoặc ảnh hiện tại của người dùng
   const avatarPreview = avatarSrc ?? user?.avatarUrl;
 
   const form = useForm<z.infer<typeof createUserSchema>>({
-    // Khi sửa: để trống mật khẩu = giữ nguyên mật khẩu cũ
+    // When editing, an empty password keeps the current one
     resolver: zodResolver(
       isNew
         ? createUserSchema
@@ -100,7 +99,7 @@ export function CreateUserForm({ slug }: { slug: string }) {
   async function onSubmit(values: z.infer<typeof createUserSchema>) {
     setIsLoading(true);
     try {
-      // Ảnh mới được upload thẳng lên Cloudinary, backend chỉ nhận URL (không còn gửi base64 nặng)
+      // Upload straight to Cloudinary; the backend only receives the URL
       const avatarUrl = selectedImage
         ? await uploadImageToCloudinary(selectedImage, 'rental-cars-cloudinary/avatars')
         : undefined;
@@ -131,7 +130,6 @@ export function CreateUserForm({ slug }: { slug: string }) {
     }
   }
 
-  // Nạp dữ liệu vào form khi tải xong
   useEffect(() => {
     if (isNew) {
       form.reset({
@@ -190,7 +188,6 @@ export function CreateUserForm({ slug }: { slug: string }) {
                     const file = e.target.files?.[0];
                     if (file) {
                       setSelectedImage(file);
-                      // Xem trước bằng object URL thay vì đọc cả file thành base64
                       setAvatarSrc(URL.createObjectURL(file));
                     }
                     field.onChange(e);

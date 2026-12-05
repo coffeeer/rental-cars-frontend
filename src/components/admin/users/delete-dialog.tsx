@@ -27,7 +27,6 @@ export function DeleteDialog({ data }: { data: any }) {
 
     if (res.status === 200) {
       toast.success('Xóa người dùng thành công');
-      //   load data
       queryClient.invalidateQueries({ queryKey: queryKeys.adminUsers });
     } else {
       toast.error('Xóa người dùng thất bại');

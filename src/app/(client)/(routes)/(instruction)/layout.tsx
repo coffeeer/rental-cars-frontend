@@ -10,7 +10,6 @@ export default function InstructionLayout({
 }) {
   return (
     <div className="flex flex-col gap-10">
-      {/* banner */}
       <div className="relative flex min-h-[260px] items-end overflow-hidden rounded-2xl bg-primary/10 md:min-h-[200px]">
         <Image
           src="/images/banner-instruction.png"
@@ -26,12 +25,9 @@ export default function InstructionLayout({
         </h1>
       </div>
 
-      {/* content */}
       <div className="grid grid-cols-[260px_1fr] items-start gap-10 lg:grid-cols-1 lg:gap-6">
-        {/* sidebar */}
         <InstructionNav />
 
-        {/* main */}
         <div className="min-w-0 rounded-2xl border border-border bg-card p-10 md:p-5 [&_li]:max-w-[75ch] [&_p]:max-w-[75ch]">
           {children}
         </div>

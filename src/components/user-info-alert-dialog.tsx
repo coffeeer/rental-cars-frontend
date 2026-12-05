@@ -32,7 +32,7 @@ export function UserInfoAlertDialog({
   const [loaded, setLoaded] = useState<boolean>(false);
   const { isLoggedIn } = useCurrentUser();
 
-  // Chỉ tải khi người dùng mở hộp thoại (và đã đăng nhập), không gọi API ngay khi trang render
+  // Fetch only when the dialog opens (and the user is logged in), not on page render
   async function getUser() {
     try {
       if (!userId || !isLoggedIn || loaded) {

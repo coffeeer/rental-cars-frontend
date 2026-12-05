@@ -28,7 +28,7 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
   const urlRange = (): DateRange => ({ from: parseISO(query.startDate), to: parseISO(query.endDate) });
   const [date, setDate] = useState<DateRange | undefined>(urlRange);
 
-  // Chỉ đổi URL; server sẽ render lại kết quả. Bộ lọc nằm trên URL nên chia sẻ/bookmark được.
+  // Only change the URL; the server re-renders the results. Filters live in the URL so they can be shared.
   const navigate = (next: Partial<SearchQuery>) => {
     startTransition(() => {
       router.push(toSearchUrl({ ...query, ...next, page: 1 }), { scroll: false });
@@ -55,7 +55,7 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
   return (
     <div className="flex w-full flex-col gap-3" aria-busy={isPending}>
     <div className="flex w-full items-center justify-between gap-3">
-      {/* Mỗi lần mở lại lịch đều bắt đầu từ ngày trên URL, để ngày chưa áp dụng không còn hiển thị */}
+      {/* Closing the calendar resets to the URL dates so unapplied dates never linger */}
       <Popover onOpenChange={(open) => !open && setDate(urlRange())}>
         <PopoverTrigger asChild>
           <Button
@@ -98,11 +98,10 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
         </PopoverContent>
       </Popover>
 
-      {/* key theo URL: bộ lọc nhanh đổi thì hộp thoại khởi tạo lại theo giá trị mới */}
+      {/* Keyed by URL so the dialog re-initializes when quick filters change */}
       <FilterDialog key={toSearchUrl(query)} query={query} onApply={navigate} isPending={isPending} />
     </div>
 
-      {/* Bộ lọc nhanh: bấm một lần là lọc, không cần mở hộp thoại */}
       <div
         role="toolbar"
         aria-label="Lọc nhanh"

@@ -30,7 +30,6 @@ export function SignInFrom() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  // const dispatch = useAppDispatch();
   const router = useRouter();
 
   const form = useForm<z.infer<typeof signInSchema>>({
@@ -40,18 +39,18 @@ export function SignInFrom() {
   const onSubmit = async (values: z.infer<typeof signInSchema>) => {
     setIsLoading(true);
     try {
-      // Token được server set vào cookie httpOnly; client chỉ giữ thông tin hiển thị
+      // The server sets the token in an httpOnly cookie; the client keeps display info only
       const { data } = await API.post(AUTH_SIGNIN, values);
 
       setSession(data.user);
       toast.success('Đăng nhập thành công!!!');
 
-      // Chỉ cho phép quay lại đường dẫn nội bộ để tránh open redirect
+      // Only allow same-origin callback URLs (prevents open redirects)
       const callbackUrl = searchParams.get('callbackUrl');
       let safeCallback: string | null = null;
       if (callbackUrl?.startsWith('/')) {
         try {
-          // Trình duyệt coi "/\\evil.com" là "//evil.com": phải so origin sau khi parse
+          // Browsers treat "/\\evil.com" as "//evil.com", so compare origins after parsing
           const url = new URL(callbackUrl, window.location.origin);
           if (url.origin === window.location.origin) {
             safeCallback = url.pathname + url.search + url.hash;

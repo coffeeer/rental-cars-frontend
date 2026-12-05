@@ -11,7 +11,7 @@ import OwnerRegistrationDialog from './owner-registration-dialog';
 
 const Explorer = () => {
   const { user } = useCurrentUser();
-  // Chỉ người thuê (chưa là chủ xe) mới thấy nút đăng ký chủ xe
+  // Only travelers (not yet owners) see the owner sign-up button
   const isLogged = user?.role === 'TRAVELER';
 
   return (

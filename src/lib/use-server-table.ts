@@ -4,8 +4,8 @@ import type { ColumnFiltersState, PaginationState, Updater } from '@tanstack/rea
 import { useEffect, useMemo, useState } from 'react';
 
 /**
- * State cho bảng phân trang/lọc phía server: trả về state cho DataTable và params gửi lên API.
- * `filterColumns` là các cột lọc theo giá trị (gửi lên dạng "A,B"), `searchColumn` là ô tìm kiếm (gửi lên `q`).
+ * State for server-side paginated/filtered tables: returns DataTable state and API params.
+ * `filterColumns` are value filters (sent as "A,B"); `searchColumn` is the search box (sent as `q`).
  */
 export function useServerTable({
   searchColumn,
@@ -22,13 +22,13 @@ export function useServerTable({
 
   const search = (columnFilters.find((filter) => filter.id === searchColumn)?.value as string) ?? '';
 
-  // Chờ người dùng gõ xong mới gọi API
+  // Debounce: call the API once typing stops
   useEffect(() => {
     const timeout = setTimeout(() => setDebouncedSearch(search.trim()), 350);
     return () => clearTimeout(timeout);
   }, [search]);
 
-  // Đổi bộ lọc/tìm kiếm thì quay về trang đầu (xử lý ngay trong handler, không cần effect)
+  // Changing filters or search returns to the first page (in the handler, no effect needed)
   const onColumnFiltersChange = (updater: Updater<ColumnFiltersState>) => {
     setColumnFilters(updater);
     setPagination((current) => (current.pageIndex === 0 ? current : { ...current, pageIndex: 0 }));

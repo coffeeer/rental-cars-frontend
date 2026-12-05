@@ -8,7 +8,6 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Tiêu đề section: căn trái, mô tả đặt ngay dưới (không dùng split-header). */
 const SectionHeading = ({
   title,
   description,

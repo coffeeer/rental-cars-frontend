@@ -11,11 +11,9 @@ export default defineConfig([
   {
     plugins: { 'unused-imports': unusedImports },
     rules: {
-      // Import thừa được xoá tự động khi chạy `eslint --fix`
       'unused-imports/no-unused-imports': 'warn',
-      // Hooks phải được gọi đúng quy tắc, nếu không sẽ gây lỗi khó tìm khi render
       'react-hooks/rules-of-hooks': 'error',
-      // Các rule mới của React Compiler: giữ ở mức cảnh báo để sửa dần
+      // New React Compiler rules: warnings for now, to be fixed gradually
       'react-hooks/set-state-in-effect': 'warn',
       'react-hooks/purity': 'warn',
       'react/no-unescaped-entities': 'off',

@@ -28,44 +28,42 @@ const markSessionChecked = () => {
   try {
     sessionStorage.setItem(SESSION_CHECK_KEY, String(Date.now()));
   } catch {
-    // bỏ qua
+    // ignore
   }
 };
 
 function Providers({ children }: { children: ReactNode }) {
-  // Mỗi trình duyệt một QueryClient (tạo trong state để không dùng chung giữa các request SSR)
+  // One QueryClient per browser, created in state so SSR requests never share it
   const [queryClient] = useState(makeQueryClient);
 
-  // Nạp session + giỏ hàng sau khi mount để HTML server và client giống nhau (không lỗi hydration)
+  // Load session and cart after mount so server and client HTML match (no hydration errors)
   useEffect(() => {
     const storedUser = readStoredUser();
 
     store.dispatch(setUser(storedUser));
     store.dispatch(hydrateCart(loadCartItems()));
 
-    // Đồng bộ lại với server (phiên có thể đã bị thu hồi, vai trò có thể đã đổi),
-    // nhưng tối đa 5 phút một lần mỗi tab để không gọi API ở mọi lần tải trang
-    // Cũng hỏi server khi không có user lưu sẵn (localStorage bị chặn/xoá) nhưng cookie phiên vẫn còn,
-    // nếu không giao diện sẽ kẹt ở trạng thái "chưa đăng nhập" trong khi proxy coi là đã đăng nhập
+    // Re-sync with the server (session may be revoked or the role changed), at most every 5 minutes per tab.
+    // Also runs without a stored user: the cookie session may still be valid (e.g. localStorage blocked).
     if (shouldRecheckSession()) {
       API.get('auth/me')
         .then(async ({ data }) => {
           const user: SessionUser = { ...(storedUser ?? {}), ...data };
 
-          // Vai trò đổi (ví dụ vừa được duyệt làm chủ xe): cấp lại token để proxy điều hướng theo vai trò mới
+          // Role changed (e.g. just approved as owner): reissue the token so the proxy routes by the new role
           if (storedUser && data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
 
           writeStoredUser(user);
           store.dispatch(setUser(user));
         })
         .catch(() => {
-          // Chưa đăng nhập, hoặc interceptor đã xoá session khi không refresh được
+          // Not logged in, or the interceptor already cleared the session
         })
         .finally(markSessionChecked);
     }
   }, []);
 
-  // Giỏ hàng đổi ở tab khác: nạp lại để không ghi đè mất xe tab kia vừa thêm
+  // The cart changed in another tab: reload it so this tab doesn't overwrite it
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === CART_STORAGE_KEY) store.dispatch(hydrateCart(loadCartItems()));

@@ -7,7 +7,7 @@ import { use } from 'react';
 import { CreateUserForm } from '@/components/admin/forms/create-user.form';
 import { Button } from '@/components/ui/button';
 
-// Next 16: params là Promise, phải unwrap bằng use() trong client component
+// Next 16: params is a Promise; unwrap it with use() in client components
 export default function AddUserPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const router = useRouter();

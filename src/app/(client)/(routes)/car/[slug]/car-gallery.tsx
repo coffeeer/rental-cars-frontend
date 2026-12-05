@@ -13,8 +13,8 @@ interface CarGalleryProps {
 }
 
 /**
- * Desktop: ảnh lớn + 3 ảnh nhỏ cùng chiều cao. Mobile: vuốt ngang có số thứ tự.
- * Bấm vào ảnh bất kỳ để mở trình xem toàn màn hình (phím ←/→, Esc).
+ * Desktop: one large image + 3 thumbnails. Mobile: horizontal swipe with a counter.
+ * Clicking any image opens the fullscreen viewer (←/→, Esc).
  */
 const CarGallery = ({ images, name }: CarGalleryProps) => {
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -40,7 +40,7 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
     return () => window.removeEventListener('keydown', onKey);
   }, [viewerIndex, step]);
 
-  // Chỉ cập nhật state khi sang ảnh khác (không cập nhật theo từng pixel cuộn)
+  // Update state only when the image changes, not on every scrolled pixel
   const onTrackScroll = () => {
     const track = trackRef.current;
     if (!track) return;
@@ -53,7 +53,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
 
   return (
     <>
-      {/* Desktop / tablet */}
       <div className="grid h-[460px] grid-cols-[2fr_1fr] grid-rows-3 gap-3 lg:h-[380px] md:hidden">
         <div className="relative row-span-3 overflow-hidden rounded-2xl bg-muted">
           <button
@@ -110,7 +109,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
 
       </div>
 
-      {/* Mobile: vuốt ngang */}
       <div className="relative -mx-4 hidden md:block">
         <div
           ref={trackRef}
@@ -141,7 +139,6 @@ const CarGallery = ({ images, name }: CarGalleryProps) => {
         </span>
       </div>
 
-      {/* Trình xem toàn màn hình */}
       <Dialog open={viewerIndex !== null} onOpenChange={(value) => !value && setViewerIndex(null)}>
         <DialogContent className="flex h-[100dvh] max-h-none w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-none bg-black/95 p-0 text-white md:p-0 [&>button:last-child]:hidden">
           <DialogTitle className="sr-only">Ảnh xe {name}</DialogTitle>

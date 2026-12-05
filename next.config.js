@@ -1,7 +1,6 @@
 /**
- * Backend được proxy qua cùng origin với frontend (/api/v1/*) để:
- * - cookie httpOnly chứa token là cookie first-party, trình duyệt tự gửi kèm;
- * - không cần CORS khi gọi API từ trình duyệt.
+ * The backend is proxied through the frontend origin (/api/v1/*) so the httpOnly token cookie
+ * is first-party and the browser needs no CORS.
  */
 const API_URL =
   process.env.API_URL ||
@@ -31,7 +30,7 @@ const nextConfig = {
     ],
   },
   experimental: {
-    // Chỉ bundle những icon/component thực sự dùng
+    // Bundle only the icons/components actually used
     optimizePackageImports: ['lucide-react', 'date-fns', 'recharts', '@radix-ui/react-icons'],
   },
   async rewrites() {

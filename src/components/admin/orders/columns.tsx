@@ -162,7 +162,7 @@ export const columns: ColumnDef<any>[] = [
   {
     id: 'actions',
     cell: ({ row }) => (
-      // Không có API xoá đơn hàng: trước đây dùng nhầm dialog xoá người dùng (xoá user trùng id đơn)
+      // No delete action: there is no API to delete orders
       <DataTableRowActions row={row} />
     ),
   },

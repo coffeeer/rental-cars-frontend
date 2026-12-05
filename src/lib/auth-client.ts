@@ -22,22 +22,22 @@ export const clearSession = () => {
   try {
     sessionStorage.removeItem('session-checked-at');
   } catch {
-    // bỏ qua
+    // ignore
   }
   store.dispatch(logout());
 };
 
-/** Đăng xuất: xoá cookie ở server rồi xoá thông tin phía client */
+/** Sign out: clear the server cookies, then the client-side info */
 export const signOut = async () => {
   try {
     await API.post('auth/logout');
   } catch {
-    // Access token hết hạn: làm mới rồi thử lại để server xoá được cookie phiên
+    // The access token may have expired: refresh and retry so the server can clear the session cookies
     try {
       await API.post('auth/refresh');
       await API.post('auth/logout');
     } catch {
-      // Không gọi được server: vẫn đăng xuất ở client, người gọi luôn chuyển trang
+      // Server unreachable: still sign out locally; callers always redirect
     }
   } finally {
     clearSession();

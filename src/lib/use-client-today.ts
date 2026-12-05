@@ -8,8 +8,7 @@ const getTodayKey = () => startOfDay(new Date()).getTime();
 const getServerSnapshot = () => null;
 
 /**
- * Ngày hôm nay theo giờ của trình duyệt; trả về null khi render ở server và lúc hydrate.
- * Dùng cho các giá trị phụ thuộc múi giờ để HTML server và client luôn khớp nhau.
+ * Today in the browser's timezone; null during server render and hydration so the HTML always matches.
  */
 export function useClientToday(): Date | null {
   const key = useSyncExternalStore(noopSubscribe, getTodayKey, getServerSnapshot);

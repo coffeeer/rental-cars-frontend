@@ -19,7 +19,7 @@ import { OrderDetailStatusEnum } from '@/types/enums';
 import BackButton from '@/components/back-button';
 import ReviewDialog from '@/components/review-dialog';
 
-// Hợp đồng chỉ có ý nghĩa khi chủ xe đã xác nhận chuyến
+// A contract only exists once the owner has confirmed the trip
 const CONTRACT_STATUSES = ['CONFIRMED', 'RECEIVED', 'COMPLETED'];
 
 const OrderPage = () => {
@@ -76,27 +76,6 @@ const OrderPage = () => {
             <h4 className="text-base font-semibold">Tiền cọc:</h4>
             <span>{formatCurrency(order?.deposits)}</span>
           </div>
-          {/* <div className="flex items-center justify-center gap-3"> */}
-          {/*   <h4 className="text-base font-semibold">Trạng thái đơn hàng:</h4> */}
-          {/*   <span> */}
-          {/*     {orderStatus.map((item: any) => { */}
-          {/*       if (item.key === order?.orderStatus) { */}
-          {/*         return item.value; */}
-          {/*       } */}
-          {/*     })} */}
-          {/*   </span> */}
-          {/* </div> */}
-          {/* <div className="flex items-center justify-center gap-3"> */}
-          {/*   <h4 className="text-base font-semibold">Trạng thái thanh toán:</h4> */}
-          {/*   <span> */}
-          {/*     {' '} */}
-          {/*     {paymentStatus.map((item: any) => { */}
-          {/*       if (item.key === order?.paymentStatus) { */}
-          {/*         return item.value; */}
-          {/*       } */}
-          {/*     })} */}
-          {/*   </span> */}
-          {/* </div> */}
           <div className="flex items-center justify-center gap-3">
             <h4 className="text-base font-semibold">Ngày đặt:</h4>
             <span>{formatDateToDMY(order?.createdAt)}</span>
@@ -190,26 +169,6 @@ const OrderPage = () => {
                           Hủy đơn hàng
                         </Button>
                       )}
-                      {/* {orderDetail?.orderDetailStatus === 'CONFIRMED' && (
-                          <Button
-                            onClick={() =>
-                              handleUpdateOrder(orderDetail?.id, 'RECEIVED')
-                            }
-                            className="bg-info hover:bg-info/70"
-                          >
-                            Nhận xe
-                          </Button>
-                        )}
-                        {orderDetail?.orderDetailStatus === 'RECEIVED' && (
-                          <Button
-                            onClick={() =>
-                              handleUpdateOrder(orderDetail?.id, 'COMPLETED')
-                            }
-                            className="bg-success hover:bg-success/70"
-                          >
-                            Trả xe
-                          </Button>
-                        )} */}
                       {CONTRACT_STATUSES.includes(orderDetail?.orderDetailStatus) && (
                         <Link
                           href={`/mytrips/${slug}/contract/${orderDetail?.id}`}

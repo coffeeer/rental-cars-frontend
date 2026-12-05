@@ -28,7 +28,7 @@ const RevenueStatistics = ({
   fromDay: any;
   toDay: any;
 }) => {
-  // Ngày có thể bị bỏ chọn (undefined): không gọi toISOString trên Invalid Date
+  // Dates can be cleared (undefined); don't call toISOString on an Invalid Date
   const params =
     fromDay && toDay
       ? {

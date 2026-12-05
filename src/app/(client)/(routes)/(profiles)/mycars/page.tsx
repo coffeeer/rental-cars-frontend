@@ -11,7 +11,7 @@ import TableSkeleton from '@/components/skeletons/table-skeleton';
 import { GET_ALL_MY_CAR } from '@/lib/api-constants';
 import { queryKeys, useApiQuery } from '@/lib/query';
 
-// Khai báo ngoài component để không tạo mảng mới mỗi lần render (DataTable phụ thuộc vào tham chiếu)
+// Defined outside the component for a stable array reference (DataTable depends on it)
 const filterCars = [{ status }, { fuel }];
 const initVisibleColumns = ['id', 'CarImage', 'name', 'licensePlates', 'status', 'fuel', 'pricePerDay', 'actions'];
 

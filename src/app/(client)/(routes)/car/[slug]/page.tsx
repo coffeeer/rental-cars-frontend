@@ -18,7 +18,7 @@ import BookingPanel from './booking-panel';
 import CarGallery from './car-gallery';
 import MobileBookingBar from './mobile-booking-bar';
 
-// ISR: trang được render ở lần truy cập đầu, cache lại và làm mới tối đa mỗi 60 giây
+// ISR: rendered on first visit, cached and revalidated at most every 60 seconds
 export const revalidate = 60;
 
 export async function generateStaticParams() {
@@ -71,7 +71,7 @@ const rules = [
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-// cache(): generateMetadata và page dùng chung một lần gọi API trong cùng request
+// cache(): generateMetadata and the page share one API call per request
 const getCar = cache((slug: string) =>
   serverFetchOrNull<CarDetail>(`cars/slug/${encodeURIComponent(slug)}`, {
     revalidate: 60,
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: `/car/${car.slug}` },
-    // Xe chưa được duyệt/tạm ngưng thì không index
+    // Don't index cars that are pending approval or suspended
     robots: car.status === 'UNAVAILABLE' ? { index: false, follow: true } : undefined,
     openGraph: {
       type: 'website',
@@ -190,7 +190,7 @@ export default async function CarPage({ params }: PageProps) {
             <h1 className="text-3xl font-bold tracking-tight md:text-2xl">
               {car.name}
             </h1>
-            {/* Dấu ngăn cách nằm trong từng mục để khi xuống dòng không còn dấu chấm lơ lửng */}
+            {/* Separators live inside each item so wrapping never leaves a dangling dot */}
             <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground [&>li+li]:before:mr-3 [&>li+li]:before:content-['·']">
               <li className="flex items-center gap-1">
                 <Image src="/icons/star-rating-icon.svg" alt="" width={16} height={17} />

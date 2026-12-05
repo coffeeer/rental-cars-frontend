@@ -40,7 +40,7 @@ const parseDate = (value: string | undefined, fallback: Date) => {
   return parsed && isValid(parsed) ? parsed : fallback;
 };
 
-// "300-1000" -> [300, 1000], kẹp trong khoảng cho phép
+// "300-1000" -> [300, 1000], clamped to the allowed bounds
 const parseRange = (value: string | undefined, bounds: [number, number]) => {
   const match = value?.match(/^(\d+)-(\d+)$/);
   if (!match) return undefined;
@@ -74,7 +74,7 @@ export const parseSearchParams = (raw: RawParams): SearchQuery => {
   };
 };
 
-/** Query string hiển thị trên URL trang /search */
+/** Query string shown in the /search URL */
 export const toSearchUrl = (query: Partial<SearchQuery>) => {
   const params = new URLSearchParams();
 
@@ -91,7 +91,7 @@ export const toSearchUrl = (query: Partial<SearchQuery>) => {
   return `/search?${params.toString()}`;
 };
 
-/** Query string gửi cho API tìm kiếm của backend */
+/** Query string sent to the backend search API */
 export const toApiQuery = (query: SearchQuery, limit = 12) => {
   const params = new URLSearchParams({
     startDate: query.startDate,
@@ -110,6 +110,6 @@ export const toApiQuery = (query: SearchQuery, limit = 12) => {
   return params.toString();
 };
 
-/** Số ngày thuê (tính cả ngày nhận và ngày trả) */
+/** Rental days (pick-up and return days both count) */
 export const rentalDays = (query: Pick<SearchQuery, 'startDate' | 'endDate'>) =>
   Math.round((parseISO(query.endDate).getTime() - parseISO(query.startDate).getTime()) / 86_400_000) + 1;

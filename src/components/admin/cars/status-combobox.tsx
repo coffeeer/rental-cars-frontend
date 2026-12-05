@@ -22,7 +22,6 @@ const StatusCombobox = ({
   carId: number;
 }) => {
   const [open, setOpen] = useState(false);
-  // Trạng thái hiện tại lấy thẳng từ props; danh sách tự làm mới sau khi đổi trạng thái
   const value: { key: string; value: string } = statusInit;
 
 
@@ -48,7 +47,6 @@ const StatusCombobox = ({
             ? status.find((statusItem: any) => statusItem.key === value.key)
                 ?.value
             : ''}
-          {/* <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" /> */}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">

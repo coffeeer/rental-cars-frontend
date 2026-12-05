@@ -169,9 +169,8 @@ export const featureOptions = [
 export function CreateCarForm({ slug }: { slug: string }) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [selectedImage, setSelectedImage] = useState<any[]>([]);
-  // Ảnh xem trước khi chọn file mới; chưa chọn thì hiển thị ảnh hiện có của xe
   const [previewImages, setPreviewImages] = useState<string[] | null>(null);
-  // Danh mục hãng/mẫu xe và tính năng ít thay đổi: cache dùng chung giữa các form
+  // Brands/models and features rarely change: long-lived shared cache
   const { data: brandData = [] } = useApiQuery<any[]>(queryKeys.brandsWithModels, GET_BRANDS_AND_MODELS, undefined, {
     staleTime: 10 * 60 * 1000,
   });
@@ -180,7 +179,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
   });
   const features = featuresPage?.data ?? [];
   const queryClient = useQueryClient();
-  // Danh sách phường/xã Đà Nẵng (mã 48) gần như không đổi: cache lâu
+  // Da Nang (code 48) wards rarely change: long-lived cache
   const { data: province = {} } = useQuery<any>({
     queryKey: ['provinces', 48],
     queryFn: () => axios.get('https://provinces.open-api.vn/api/p/48?depth=3').then((res) => res.data),
@@ -195,7 +194,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
   const router = useRouter();
 
   const form = useForm<z.infer<typeof createCarSchema>>({
-    // Khi sửa xe, địa chỉ là tuỳ chọn: không chọn lại thì giữ địa chỉ cũ
+    // When editing, the address is optional: leaving it empty keeps the current one
     resolver: zodResolver(
       isNew
         ? createCarSchema
@@ -207,7 +206,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
     ),
   });
 
-  // Upload song song thẳng lên Cloudinary và chờ tất cả xong
   const uploadImagesToCloud = (files: File[]) =>
     Promise.all(files.map((file) => uploadImageToCloudinary(file, 'rental-cars-cloudinary/cars')));
 
@@ -248,7 +246,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
         return;
       }
 
-      // Khi sửa xe mà không chọn ảnh mới thì giữ nguyên ảnh cũ
+      // When editing without new images, keep the current ones
       const images = selectedImage.length > 0 ? await uploadImagesToCloud(selectedImage) : undefined;
       const address =
         values.ward_name && values.district_name && values.province_name
@@ -290,7 +288,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
     }
   }
 
-  // Nạp dữ liệu vào form khi tải xong (form.reset của react-hook-form, không phải setState của React)
   useEffect(() => {
     if (isNew) {
       form.reset({
@@ -319,11 +316,11 @@ export function CreateCarForm({ slug }: { slug: string }) {
         description: car.description,
         features: car.CarFeature,
         pricePerDay: car.pricePerDay,
-        // reset thay toàn bộ giá trị form: giữ lại tỉnh đã được effect bên dưới điền
+        // reset replaces all values: keep the province set by the effect below
         province_name: province?.name,
       });
     }
-    // province chỉ dùng khi reset; không reset lại form khi danh sách tỉnh tải xong
+    // province is only read here; don't reset the form when provinces finish loading
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew, car, form]);
 
@@ -485,7 +482,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
                           )}
                           disabled={slug !== 'new'}
                         >
-                          {/* eslint-disable-next-line react-hooks/incompatible-library -- watch() của react-hook-form chưa hỗ trợ React Compiler */}
+                          {/* eslint-disable-next-line react-hooks/incompatible-library -- react-hook-form's watch() does not support the React Compiler yet */}
                           {form.watch('brandId')
                             ? field.value
                               ? brandData
@@ -888,7 +885,6 @@ export function CreateCarForm({ slug }: { slug: string }) {
           </div>
         </div>
 
-        {/* Tinh thanh */}
         <div className="flex flex-col items-start justify-between gap-4">
           <h2 className="text-xl font-bold">Địa chỉ xe</h2>
 
