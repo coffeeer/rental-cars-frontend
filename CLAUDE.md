@@ -33,7 +33,9 @@ Before finishing any change, run `pnpm typecheck` and `pnpm lint`. Both must pas
 
 ## Conventions
 
-- Code comments are in English. Add one only when it explains something the code cannot: a non-obvious why, a constraint, or a workaround. Do not restate the code, do not add section labels, and do not leave commented-out code.
+- Comments: add a comment only when it is absolutely necessary, meaning the code cannot explain it (a non-obvious why, a constraint, or a workaround). Default to no comment.
+  - Write every comment exclusively in English, never in Vietnamese or any other language. This includes JSDoc, CSS comments, config files and `eslint-disable` reasons.
+  - Never restate the code, add section labels, or leave commented-out code.
 - User-facing UI text stays in Vietnamese.
 - Use theme tokens from `globals.css` and `tailwind.config.ts` (e.g. `bg-primary`, `text-muted-foreground`). Do not hardcode colors. Breakpoints are max-width (desktop-first).
 - Merge class names with `cn()` (tailwind-merge). Conflicting utilities such as two `max-w-*` classes collapse to the last one.
