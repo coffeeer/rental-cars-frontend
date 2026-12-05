@@ -91,6 +91,8 @@ const UpdateOrderDetailDialog = ({
         queryClient.invalidateQueries({ queryKey: queryKeys.myOrderDetails });
         queryClient.invalidateQueries({ queryKey: queryKeys.adminAnalytics });
         queryClient.invalidateQueries({ queryKey: ["order-detail"] });
+        // Nhận/trả xe đổi trạng thái xe (RENTING/AVAILABLE)
+        queryClient.invalidateQueries({ queryKey: queryKeys.myCars });
         toast.success('Cập nhật trạng thái đơn hàng thành công');
         setOpen(false);
       }

@@ -122,6 +122,15 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Trang cần đăng nhập/phân quyền: chạy cả với request prefetch, nếu không payload prefetch của
+    // các trang tĩnh sẽ được dùng khi điều hướng phía client mà không qua bước chuyển hướng
+    '/profile/:path*',
+    '/mytrips/:path*',
+    '/resetpw/:path*',
+    '/payment/:path*',
+    '/mycars/:path*',
+    '/myorders/:path*',
+    '/admin/:path*',
     {
       source: '/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|images|icons|.*\\.(?:png|jpg|jpeg|svg|webp|avif|ico)$).*)',
       missing: [

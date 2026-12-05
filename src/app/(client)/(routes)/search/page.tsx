@@ -126,7 +126,7 @@ export default async function SearchPage({ searchParams }: PageProps) {
       <h1 className="sr-only">Tìm xe tự lái tại Đà Nẵng</h1>
 
       <header className="sticky top-16 z-20 border-b border-border bg-background/95 py-4 backdrop-blur">
-        <SearchToolbar query={query} />
+        <SearchToolbar key={`${query.startDate}_${query.endDate}`} query={query} />
       </header>
 
       {/* key theo query: đổi bộ lọc/trang sẽ hiện skeleton ngay trong lúc server tải kết quả mới */}

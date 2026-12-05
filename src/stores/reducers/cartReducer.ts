@@ -20,11 +20,11 @@ interface CartState {
   hydrated: boolean;
 }
 
-const STORAGE_KEY = 'cart-storage';
+export const CART_STORAGE_KEY = 'cart-storage';
 
 export const loadCartItems = (): CartItem[] => {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
 
     return Array.isArray(parsed?.items) ? parsed.items : [];
@@ -35,7 +35,7 @@ export const loadCartItems = (): CartItem[] => {
 
 export const saveCartItems = (items: CartItem[]) => {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items }));
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ items }));
   } catch {
     // bỏ qua khi localStorage không dùng được
   }

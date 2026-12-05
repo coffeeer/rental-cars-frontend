@@ -25,10 +25,8 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
   const router = useRouter();
   const isNarrow = useMediaQuery('(max-width: 640px)');
   const [isPending, startTransition] = useTransition();
-  const [date, setDate] = useState<DateRange | undefined>({
-    from: parseISO(query.startDate),
-    to: parseISO(query.endDate),
-  });
+  const urlRange = (): DateRange => ({ from: parseISO(query.startDate), to: parseISO(query.endDate) });
+  const [date, setDate] = useState<DateRange | undefined>(urlRange);
 
   // Chỉ đổi URL; server sẽ render lại kết quả. Bộ lọc nằm trên URL nên chia sẻ/bookmark được.
   const navigate = (next: Partial<SearchQuery>) => {
@@ -57,7 +55,8 @@ const SearchToolbar = ({ query }: { query: SearchQuery }) => {
   return (
     <div className="flex w-full flex-col gap-3" aria-busy={isPending}>
     <div className="flex w-full items-center justify-between gap-3">
-      <Popover>
+      {/* Mỗi lần mở lại lịch đều bắt đầu từ ngày trên URL, để ngày chưa áp dụng không còn hiển thị */}
+      <Popover onOpenChange={(open) => !open && setDate(urlRange())}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"

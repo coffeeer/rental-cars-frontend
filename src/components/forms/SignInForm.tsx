@@ -48,10 +48,18 @@ export function SignInFrom() {
 
       // Chỉ cho phép quay lại đường dẫn nội bộ để tránh open redirect
       const callbackUrl = searchParams.get('callbackUrl');
-      const safeCallback =
-        callbackUrl?.startsWith('/') && !callbackUrl.startsWith('//')
-          ? callbackUrl
-          : null;
+      let safeCallback: string | null = null;
+      if (callbackUrl?.startsWith('/')) {
+        try {
+          // Trình duyệt coi "/\\evil.com" là "//evil.com": phải so origin sau khi parse
+          const url = new URL(callbackUrl, window.location.origin);
+          if (url.origin === window.location.origin) {
+            safeCallback = url.pathname + url.search + url.hash;
+          }
+        } catch {
+          safeCallback = null;
+        }
+      }
 
       router.replace(
         data.user.role === 'ADMIN' ? '/admin/dashboard' : safeCallback || '/',

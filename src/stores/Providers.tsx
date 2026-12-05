@@ -10,7 +10,7 @@ import { readStoredUser, SessionUser, writeStoredUser } from '@/lib/session';
 import { API } from '@/services';
 
 import { setUser } from './reducers/authReducer';
-import { hydrateCart, loadCartItems } from './reducers/cartReducer';
+import { CART_STORAGE_KEY, hydrateCart, loadCartItems } from './reducers/cartReducer';
 import { store } from './store';
 
 const SESSION_CHECK_KEY = 'session-checked-at';
@@ -45,22 +45,34 @@ function Providers({ children }: { children: ReactNode }) {
 
     // Đồng bộ lại với server (phiên có thể đã bị thu hồi, vai trò có thể đã đổi),
     // nhưng tối đa 5 phút một lần mỗi tab để không gọi API ở mọi lần tải trang
-    if (storedUser && shouldRecheckSession()) {
+    // Cũng hỏi server khi không có user lưu sẵn (localStorage bị chặn/xoá) nhưng cookie phiên vẫn còn,
+    // nếu không giao diện sẽ kẹt ở trạng thái "chưa đăng nhập" trong khi proxy coi là đã đăng nhập
+    if (shouldRecheckSession()) {
       API.get('auth/me')
         .then(async ({ data }) => {
-          markSessionChecked();
-          const user: SessionUser = { ...storedUser, ...data };
+          const user: SessionUser = { ...(storedUser ?? {}), ...data };
 
           // Vai trò đổi (ví dụ vừa được duyệt làm chủ xe): cấp lại token để proxy điều hướng theo vai trò mới
-          if (data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
+          if (storedUser && data.role !== storedUser.role) await API.post('auth/refresh').catch(() => undefined);
 
           writeStoredUser(user);
           store.dispatch(setUser(user));
         })
         .catch(() => {
-          // interceptor đã xoá session khi không refresh được
-        });
+          // Chưa đăng nhập, hoặc interceptor đã xoá session khi không refresh được
+        })
+        .finally(markSessionChecked);
     }
+  }, []);
+
+  // Giỏ hàng đổi ở tab khác: nạp lại để không ghi đè mất xe tab kia vừa thêm
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CART_STORAGE_KEY) store.dispatch(hydrateCart(loadCartItems()));
+    };
+
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   return (

@@ -63,7 +63,8 @@ const BookingPanel = ({ car, bookedRanges }: BookingPanelProps) => {
 
   const days = countDays(date?.from, date?.to);
   const total = car.pricePerDay * days;
-  const canBook = car.status === 'AVAILABLE' && user?.role !== 'ADMIN';
+  // RENTING chỉ là xe đang có chuyến hiện tại: vẫn đặt được ngày khác (ngày đã đặt bị khoá bằng bookedRanges)
+  const canBook = car.status !== 'UNAVAILABLE' && user?.role !== 'ADMIN';
 
   const handleRentCar = () => {
     if (!isLoggedIn) {

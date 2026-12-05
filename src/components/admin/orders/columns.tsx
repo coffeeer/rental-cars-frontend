@@ -6,7 +6,6 @@ import { paymentStatus } from '@/app/(client)/(routes)/(profiles)/myorders/commo
 import { orderStatus } from '@/app/(client)/(routes)/(profiles)/mytrips/data';
 import { DataTableColumnHeader } from '@/components/admin/tables/data-table-column-header';
 import { DataTableRowActions } from '@/components/admin/tables/data-table-row-action';
-import { DeleteDialog } from '@/components/admin/users/delete-dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn, formatDateToDMY, formatNumberToCurrency } from '@/lib/utils';
 
@@ -163,10 +162,8 @@ export const columns: ColumnDef<any>[] = [
   {
     id: 'actions',
     cell: ({ row }) => (
-      <DataTableRowActions
-        row={row}
-        onDeleted={<DeleteDialog data={row.original} />}
-      />
+      // Không có API xoá đơn hàng: trước đây dùng nhầm dialog xoá người dùng (xoá user trùng id đơn)
+      <DataTableRowActions row={row} />
     ),
   },
 ];

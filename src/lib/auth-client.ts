@@ -31,6 +31,14 @@ export const clearSession = () => {
 export const signOut = async () => {
   try {
     await API.post('auth/logout');
+  } catch {
+    // Access token hết hạn: làm mới rồi thử lại để server xoá được cookie phiên
+    try {
+      await API.post('auth/refresh');
+      await API.post('auth/logout');
+    } catch {
+      // Không gọi được server: vẫn đăng xuất ở client, người gọi luôn chuyển trang
+    }
   } finally {
     clearSession();
   }

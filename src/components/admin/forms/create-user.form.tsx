@@ -87,7 +87,14 @@ export function CreateUserForm({ slug }: { slug: string }) {
   const avatarPreview = avatarSrc ?? user?.avatarUrl;
 
   const form = useForm<z.infer<typeof createUserSchema>>({
-    resolver: zodResolver(createUserSchema),
+    // Khi sửa: để trống mật khẩu = giữ nguyên mật khẩu cũ
+    resolver: zodResolver(
+      isNew
+        ? createUserSchema
+        : (createUserSchema.extend({
+            password: z.union([z.literal(''), z.string().min(6)]).optional(),
+          }) as unknown as typeof createUserSchema),
+    ),
   });
 
   async function onSubmit(values: z.infer<typeof createUserSchema>) {
@@ -98,8 +105,10 @@ export function CreateUserForm({ slug }: { slug: string }) {
         ? await uploadImageToCloudinary(selectedImage, 'rental-cars-cloudinary/avatars')
         : undefined;
 
+      const { password, ...rest } = values;
       const payload = {
-        ...values,
+        ...rest,
+        ...(password ? { password } : {}),
         avatarUrl,
         dateOfBirth: values.dateOfBirth ? new Date(values.dateOfBirth).toISOString() : undefined,
       };
@@ -113,6 +122,7 @@ export function CreateUserForm({ slug }: { slug: string }) {
       }
 
       queryClient.invalidateQueries({ queryKey: queryKeys.adminUsers });
+      if (!isNew) queryClient.invalidateQueries({ queryKey: queryKeys.user(slug) });
       router.push('/admin/users');
     } catch (error: any) {
       toast.error(apiErrorMessage(error));

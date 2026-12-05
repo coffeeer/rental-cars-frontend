@@ -195,7 +195,16 @@ export function CreateCarForm({ slug }: { slug: string }) {
   const router = useRouter();
 
   const form = useForm<z.infer<typeof createCarSchema>>({
-    resolver: zodResolver(createCarSchema),
+    // Khi sửa xe, địa chỉ là tuỳ chọn: không chọn lại thì giữ địa chỉ cũ
+    resolver: zodResolver(
+      isNew
+        ? createCarSchema
+        : (createCarSchema.partial({
+            province_name: true,
+            district_name: true,
+            ward_name: true,
+          }) as unknown as typeof createCarSchema),
+    ),
   });
 
   // Upload song song thẳng lên Cloudinary và chờ tất cả xong
@@ -271,6 +280,7 @@ export function CreateCarForm({ slug }: { slug: string }) {
       queryClient.invalidateQueries({ queryKey: queryKeys.myCars });
       queryClient.invalidateQueries({ queryKey: queryKeys.adminCars });
       queryClient.invalidateQueries({ queryKey: queryKeys.adminCarRegistrations });
+      if (!isNew) queryClient.invalidateQueries({ queryKey: queryKeys.car(slug) });
       router.push('/mycars');
     } catch (error: any) {
       const message = Array.isArray(error?.message) ? error.message.join(', ') : error?.message;
@@ -309,8 +319,12 @@ export function CreateCarForm({ slug }: { slug: string }) {
         description: car.description,
         features: car.CarFeature,
         pricePerDay: car.pricePerDay,
+        // reset thay toàn bộ giá trị form: giữ lại tỉnh đã được effect bên dưới điền
+        province_name: province?.name,
       });
     }
+    // province chỉ dùng khi reset; không reset lại form khi danh sách tỉnh tải xong
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew, car, form]);
 
   useEffect(() => {
